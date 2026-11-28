@@ -136,6 +136,173 @@ export function desugarFunctionsIntoVariables( ast){
 
 
 
+/*
+// this makes it so that no single statement includes 2 functioncalls. That lets us not have to worry about side effects as much
+export function separateFunctionCalls(ast){
+	
+	// Extract function calls from an expression, putting the
+	// resulting declarationAssignments into beforeStatements.
+	function extractCalls(expression, beforeStatements){
+		
+		if(expression == null || typeof expression != "object"){
+			return expression
+		}
+		
+		// Recursively process the expressions inside this expression.
+		// These are the expression fields used by your current AST.
+		switch(expression.op){
+			
+			case "functionCall":{
+				
+				// Process the arguments first, matching your current
+				// bytecode compiler's argument evaluation order.
+				expression.args = expression.args.map(arg =>
+				extractCalls(arg, beforeStatements)
+				)
+				
+				expression.theFunction = extractCalls(
+					expression.theFunction,
+					beforeStatements
+				)
+				
+				// Move this function call into its own statement.
+				let tempName = getNewUniqueIdentifier()
+				
+				beforeStatements.push({
+					type: "declarationAssignment",
+					lVal: tempName,
+					rVal: expression,
+				})
+				
+				// Replace the original expression with a variable.
+				return {
+					op: "variable",
+					contents: tempName,
+				}
+			}
+			
+			case "arrayAccess":
+				expression.array = extractCalls(expression.array, beforeStatements)
+				expression.index = extractCalls(expression.index, beforeStatements)
+				break
+				
+			case "memberAccess":
+				expression.object = extractCalls(expression.object, beforeStatements)
+				break
+				
+			case "PLUS":
+			case "MINUS":
+			case "ASTERISK":
+			case "SLASH":
+			case "TESTEQUAL":
+			case "TESTGREATERTHAN":
+			case "TESTLESSTHAN":
+			case "TESTGREATERTHANOREQUALTO":
+			case "TESTLESSTHANOREQUALTO":
+			case "OR":
+			case "AND":
+				expression.left = extractCalls(expression.left, beforeStatements)
+				expression.right = extractCalls(expression.right, beforeStatements)
+				break
+				
+			case "UNARYMINUS":
+			case "NOT":
+				expression.operand = extractCalls(expression.operand, beforeStatements)
+				break
+				
+			case "arrayDeclaration":
+				expression.elements = expression.elements.map(element =>
+				extractCalls(element, beforeStatements)
+				)
+				break
+		}
+		
+		return expression
+	}
+	
+	
+	// Process an array of statements.
+	function processStatements(statements){
+		
+		let result = []
+		
+		for(let statement of statements){
+			
+			let beforeStatements = []
+			
+			switch(statement.type){
+				
+				case "declarationAssignment":
+				case "assignment":
+					statement.rVal = extractCalls(statement.rVal, beforeStatements)
+					
+					// Also process calls in the assignment target.
+					if(statement.lVal && typeof statement.lVal == "object"){
+						statement.lVal = extractCalls(statement.lVal, beforeStatements)
+					}
+					break
+					
+				case "returnStatement":
+					statement.value = extractCalls(statement.value, beforeStatements)
+					break
+					
+				case "standaloneFuncall":
+					// Keep the outermost call as the standalone call.
+					// Only extract calls nested inside it.
+					if(statement.expression.op == "functionCall"){
+						let call = statement.expression
+						
+						call.args = call.args.map(arg =>
+						extractCalls(arg, beforeStatements)
+						)
+						
+						call.theFunction = extractCalls(
+							call.theFunction,
+							beforeStatements
+						)
+					} else {
+						statement.expression = extractCalls(
+							statement.expression,
+							beforeStatements
+						)
+					}
+					break
+					
+				case "if":
+					statement.condition = extractCalls(
+						statement.condition,
+						beforeStatements
+					)
+					
+					statement.contents = processStatements(statement.contents)
+					break
+					
+				case "while":
+					// A while condition is evaluated on every iteration.
+					// Hoisting its calls outside the loop would change behavior.
+					// Handle this separately once your loop transformation
+					// supports inserting statements before each condition check.
+					break
+			}
+			
+			result.push(...beforeStatements)
+			result.push(statement)
+		}
+		
+		return result
+	}
+	
+	
+	// Process the top-level statements.
+	let result = processStatements(ast)
+	
+	// Also process statements inside functions and classes.
+	// Depending on your AST traversal conventions, you may want
+	// to handle these at the point where their statement arrays
+	// are encountered instead.
+	return result
+}
+*/
 
 
 

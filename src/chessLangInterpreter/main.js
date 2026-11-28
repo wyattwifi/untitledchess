@@ -80,16 +80,16 @@ class Dog:
 	let ssn = 123451234
 	def init():
 		self.weight = 200
+	def gossip():
+		print(self.ssn)
 	
 
 
-def main2():
-	
-	let fido = Dog()
-	print(fido.weight)
-	
+let fido = Dog()
+fido.weight = 17
+print(fido.weight)
+fido.gossip()
 
-main2()
 
 `
 

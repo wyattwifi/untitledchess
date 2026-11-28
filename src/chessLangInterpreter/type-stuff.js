@@ -267,6 +267,13 @@ function inferForExpression( expression, scopeIdentifier, ast){
 				return
 			}
 			
+			// make sure it is actually a function
+			
+			if( theFunctionType.mainType != "function"){
+				throw new Error("this isnt a function")
+			}
+			
+			
 			// we can look at all the arg types to infer the param types
 			for( let i = 0; i < expression.args.length; i++){
 				let theType = getTypeOfExpression( expression.args[i], ast)

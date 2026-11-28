@@ -6,6 +6,7 @@ import {
 	desugarStaticMembers,
 	giveClassesIDs,
 	handleObjectConstructors,
+	addSelfToMethodCalls,
 } from "./desugar-classes.js"
 
 import {
@@ -21,14 +22,16 @@ import {
 
 
 export function desugarAST( ast){
+	
 	putMethodsAndPropertiesInProperPlace(ast)
 	
-	// Extract static members while class metadata is still available.
+	
 	desugarStaticMembers(ast)
 	giveClassesIDs(ast)
 	handleObjectConstructors(ast)
+	ast = addSelfToMethodCalls(ast)
 	
-	desugarFunctionsIntoVariables(ast)
+	desugarFunctionsIntoVariables(ast) //WARNING this also includes generated functions of methods, but that is good enough for now
 	desugarForLoops(ast) // we need to do this before desugaring declarationAssignments because this adds new declarationAssignments
 	desugarDeclarationAssignments(ast)
 	pointVariablesToSymbols(ast)

@@ -201,9 +201,7 @@ export function handleObjectConstructors(ast){
 
 
 // this takes all the properties and methods and puts them in an array so they can be indexed in memory
-// also, probably more importantly, this turns the methonds into properties that hold the function in them// This takes all the properties and methods and puts them in an array
-// so they can be indexed in memory.
-// It also turns methods into properties that hold function pointers.
+// also, probably more importantly, this turns the methonds into properties that hold the function in them
 export function handleClassMembers(ast){
 	
 	doForEachStatement(ast, (statement, nodeIdentifier, fnToReplaceNode) => {
@@ -248,3 +246,239 @@ export function handleClassMembers(ast){
 		])
 	})
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import {InternalCompilerError} from "../compiler-utils.js"
+// import {getNewUniqueIdentifier} from "../astToBytecode.js"
+
+
+// this does what it says, but to do that well it also seperates stuff out so that the object of the method call is always just a variable. That second thing is what takes most of the code
+export function addSelfToMethodCalls(ast){
+	
+	function processExpression(expression, beforeStatements){
+		
+		if(expression == null){
+			throw "Err"
+			return expression
+		}
+		
+		switch(expression.op){
+			
+			case "functionCall":{
+				
+				let theFunction = expression.theFunction
+				
+				if(theFunction.op == "memberAccess"){
+					
+					let object = theFunction.object
+					
+					// Only extract the receiver if it isn't already a variable.
+					if(object.op != "variable"){
+						
+						let tempName = getNewUniqueIdentifier()
+						
+						beforeStatements.push({
+							type: "declarationAssignment",
+							lVal: tempName,
+							rVal: object,
+						})
+						
+						theFunction.object = {
+							op: "variable",
+							contents: tempName,
+						}
+						
+						object = theFunction.object
+					}
+					
+					// Pass the receiver as the first argument.
+					expression.args.unshift({
+						op: "variable",
+						contents: object.contents,
+					})
+				}
+				
+				// Process nested calls in the receiver and arguments.
+				expression.theFunction = processExpression(
+					expression.theFunction,
+					beforeStatements
+				)
+				
+				expression.args = expression.args.map(arg =>
+				processExpression(arg, beforeStatements)
+				)
+				
+				return expression
+			}
+			
+			case "memberAccess":
+				expression.object = processExpression(
+					expression.object,
+					beforeStatements
+				)
+				return expression
+				
+			case "arrayAccess":
+				expression.array = processExpression(
+					expression.array,
+					beforeStatements
+				)
+				expression.index = processExpression(
+					expression.index,
+					beforeStatements
+				)
+				return expression
+				
+			case "arrayDeclaration":
+				expression.elements = expression.elements.map(element =>
+				processExpression(element, beforeStatements)
+				)
+				return expression
+				
+			case "UNARYMINUS":
+			case "NOT":
+				expression.operand = processExpression(
+					expression.operand,
+					beforeStatements
+				)
+				return expression
+				
+			case "AND":
+			case "OR":
+			case "PLUS":
+			case "MINUS":
+			case "ASTERISK":
+			case "SLASH":
+			case "TESTEQUAL":
+			case "TESTGREATERTHAN":
+			case "TESTLESSTHAN":
+			case "TESTGREATERTHANOREQUALTO":
+			case "TESTLESSTHANOREQUALTO":
+				expression.left = processExpression(
+					expression.left,
+					beforeStatements
+				)
+				expression.right = processExpression(
+					expression.right,
+					beforeStatements
+				)
+				return expression
+				
+			case "variable":
+			case "number":
+			case "stringLiteral":
+			case "createNewObject":
+			case "createPointerToFunction":
+				return expression
+				
+			default:
+				throw new InternalCompilerError(
+					"Unsupported expression in addSelfToMethodCalls: " +
+					expression.op
+				)
+		}
+	}
+	
+	
+	function processStatements(statements){
+		
+		let result = []
+		
+		for(let statement of statements){
+			
+			let beforeStatements = []
+			
+			switch(statement.type){
+				
+				case "declarationAssignment":
+				case "assignment":
+					statement.rVal = processExpression(
+						statement.rVal,
+						beforeStatements
+					)
+					
+					if(typeof statement.lVal == "object"){
+						statement.lVal = processExpression(
+							statement.lVal,
+							beforeStatements
+						)
+					}
+					break
+					
+				case "returnStatement":
+					statement.value = processExpression(
+						statement.value,
+						beforeStatements
+					)
+					break
+					
+				case "standaloneFuncall":
+					statement.expression = processExpression(
+						statement.expression,
+						beforeStatements
+					)
+					break
+					
+				case "if":
+				case "while":
+					statement.condition = processExpression(
+						statement.condition,
+						beforeStatements
+					)
+					statement.contents = processStatements(statement.contents)
+					
+					if(statement.type == "while" && beforeStatements.length){
+						statement.conditionSetupStatements = beforeStatements
+						beforeStatements = []
+					}
+					break
+					
+				case "functionDefinition":
+					statement.statements = processStatements(statement.statements)
+					break
+					
+				case "classDefinition":
+					break
+				default:
+					throw "err"
+			}
+			
+			result.push(...beforeStatements)
+			result.push(statement)
+		}
+		
+		return result
+	}
+	
+	ast = processStatements(ast)
+	return ast
+}
+
+
+
+
+
+
+
+
+
+
+

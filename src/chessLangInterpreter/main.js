@@ -75,22 +75,28 @@ class Dog inherits Animal,Trustable:
 
 let simpleTestCode = `
 
-class Dog:
-	let weight = 100 #default initialization
-	let ssn = 123451234
+
+class Position:
+	let x = 0
+	let y = 0
+	def init( x, y):
+		self.x = x
+		self.y = y
+
+
+
+
+class Piece:
+	let position = Position(0,0)
+	def actionFunction( playerID, idOfPieceToMove):
+		self.position.x = 3
 	def init():
-		self.weight = 200
-	def gossip():
-		print(self.ssn)
-	
+		print("made thing")
 
 
-let fido = Dog()
-fido.weight = 17
-print(fido.weight)
-fido.gossip()
-
-
+let p = Piece()
+p.actionFunction()
+print(p.position.x)
 `
 
 

@@ -402,8 +402,8 @@ function getTypeOfExpression( expression, ast){
 		case "createNewObject":
 			return {mainType:"object", classDeclaration: expression.theClass}
 		case "functionCall":
-			if( getTypeOfExpression( expression.theFunction) == null){ return null}
-			return getTypeOfExpression( expression.theFunction).returnType
+			if( getTypeOfExpression( expression.theFunction, ast) == null){ return null}
+			return getTypeOfExpression( expression.theFunction, ast).returnType
 		case "arrayAccess":
 			
 			let arrayType = getTypeOfExpression( expression.array, ast)
@@ -463,7 +463,7 @@ function getTypeOfExpression( expression, ast){
 			let theProperty = theObjType.classDeclaration.properties.find( property => property.name== expression.member)
 			
 			
-			return getTypeOfExpression( theProperty.defaultValue) // it cannot change its type, so this must be the type
+			return getTypeOfExpression( theProperty.defaultValue, ast) // it cannot change its type, so this must be the type
 		case "createPointerToFunction":
 			return {
 				mainType:"function",

@@ -114,7 +114,7 @@ export function pointVariablesToSymbols(ast){
 }
 
 
-// basically this makes the name of each function be a variable pointer to that function. That way, we do not need to worry about functions as their own thing, they are just a type of variable
+// basically this makes the name of each function be a variable pointer to that function. That way when it comes to types we do not need to worry about functions as their own thing, they are just a type of variable
 export function desugarFunctionsIntoVariables( ast){
 	
 	
@@ -125,7 +125,7 @@ export function desugarFunctionsIntoVariables( ast){
 			// replace the node with its variable declaration and then the original node itself
 			let declarationStatement = {type:"declarationAssignment", lVal:statement.name, rVal: {op:"createPointerToFunction", functionNode:statement}}
 			fnToReplaceNode( nodeIdentifier, [declarationStatement, statement])
-			
+			console.log(statement)
 			
 		}
 	})

@@ -7,6 +7,7 @@ import {
 	giveClassesIDs,
 	handleObjectConstructors,
 	addSelfToMethodCalls,
+	handleClassMembers
 } from "./desugar-classes.js"
 
 import {
@@ -29,6 +30,7 @@ export function desugarAST( ast){
 	desugarStaticMembers(ast)
 	giveClassesIDs(ast)
 	handleObjectConstructors(ast)
+	handleClassMembers(ast)
 	ast = addSelfToMethodCalls(ast)
 	
 	desugarFunctionsIntoVariables(ast) //WARNING this also includes generated functions of methods, but that is good enough for now

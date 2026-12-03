@@ -454,7 +454,16 @@ function getTypeOfExpression( expression, ast){
 		case "TESTLESSTHANOREQUALTO":
 			return new Type("bool")
 		case "memberAccess":
-			return new Type("int")//TODO not just have a placeholder
+			let theObjType = getTypeOfExpression( expression.object, ast)
+			if( theObjType == null){ return null}
+			
+			// now we look through the constructor to find the property with that name and return the type of that
+			if( theObjType.mainType != "object"){ throw "err this isnt a object that you can get the members of!"}
+			
+			let theProperty = theObjType.classDeclaration.properties.find( property => property.name== expression.member)
+			
+			
+			return getTypeOfExpression( theProperty.defaultValue) // it cannot change its type, so this must be the type
 		case "createPointerToFunction":
 			return {
 				mainType:"function",
@@ -532,6 +541,25 @@ function setTypeOfExpression( expression, ast, theType){
 				}
 			}
 			break
+		case "memberAccess":
+			
+			// we dont need to do anything for this I think
+			
+			// setTypeOfExpression( expression.member, ast, theType)
+			// first, find the class
+			/*
+			let theClassType = getTypeOfExpression( expression.object, ast)
+			if( theClassType == null){
+				return // we aren't able to get any new information easily this time
+			}
+			if( theClassType.mainType != "object"){
+				throw new Error("It looks like this is not an object, but it gets used as if it is one")
+			}
+			let theClass = theClassType.classDeclaration
+			
+			// now, look through the class, find the member declaration we want
+			let theDeclaration = theClass.properties.filter( property => property.name == expression.member)*/
+			
 		case "UNARYMINUS":
 		case "NOT":
 		case "number":

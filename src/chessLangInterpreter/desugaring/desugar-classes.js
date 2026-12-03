@@ -150,12 +150,13 @@ export function handleObjectConstructors(ast){
 			)
 			
 			if(initMethod == null){
+				console.log("this class does not have a constructor")
 				return
 			}
 			
 			let constructorFunction = {
 				type:"functionDefinition",
-				name:statement.name,
+				name:statement.name, // have it be the name of the class, not "init"
 				
 				paramDeclarations:initMethod.paramDeclarations,
 				statements:initMethod.statements,
@@ -167,6 +168,10 @@ export function handleObjectConstructors(ast){
 				statement,
 				constructorFunction
 			])
+			
+			// now, at the end, we are done with the constructor and can remove it from the method list
+			statement.methods = statement.methods.filter( method => method.name != "init" )
+			
 		}
 	})
 	
@@ -225,6 +230,9 @@ export function handleClassMembers(ast){
 				isMethod: true,
 			}
 			
+			// while we are working on it, lets add the self parameter to the definitions. Adding the self parameter to the calls will be handled later
+			functionNode.paramDeclarations.unshift({type:"declaration", name:"self", theType:{mainType:"object",classDeclaration:statement}})
+			
 			statement.properties.push({
 				name: method.name,
 				isStatic: false,
@@ -234,7 +242,7 @@ export function handleClassMembers(ast){
 					functionNode: functionNode,
 				},
 			})
-			
+			newFunctionNodes.push(functionNode)
 		}
 		
 		// We do not need these any more
@@ -270,7 +278,7 @@ export function handleClassMembers(ast){
 // import {getNewUniqueIdentifier} from "../astToBytecode.js"
 
 
-// this does what it says, but to do that well it also seperates stuff out so that the object of the method call is always just a variable. That second thing is what takes most of the code
+// this does what it says, but to do that well it also seperates stuff out so that the object of the method call is always just a variable. That second thing is what takes most of the code. Note, this only handles the calls, not the function definition itself
 export function addSelfToMethodCalls(ast){
 	
 	function processExpression(expression, beforeStatements){
@@ -471,9 +479,6 @@ export function addSelfToMethodCalls(ast){
 	ast = processStatements(ast)
 	return ast
 }
-
-
-
 
 
 

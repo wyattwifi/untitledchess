@@ -32,7 +32,10 @@ function astToBytecodeForArrayOfStatements( statements){
 		
 		switch( statement.type){
 			
+			case "declaration":
+				break
 			case "declarationAssignment":
+				throw new InternalCompilerError("This statement should have been desugared away by now")
 			case "assignment":{
 				// take {type:"assignment", lVal:tokens[0].contents, rVal: expression}
 				// ...to {type:"assignFromVariable", lval:stringName, rval:variableName }

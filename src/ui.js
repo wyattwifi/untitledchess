@@ -415,7 +415,7 @@ theCanvas.addEventListener("pointerdown", onClickOuter)
 
 
 
-const MARKET_SLOT_HEIGHT = 20
+const MARKET_SLOT_HEIGHT = 50
 
 
 function getMarketSlotSrings(){
@@ -428,7 +428,7 @@ function getMarketSlotSrings(){
 		let data = state.pieces[i].position
 		
 		if( data.inMarket){ // it can be 0
-			result[data.marketPosition] = state.pieces[i].name + ", cost " + state.pieces[i].cost
+			result[data.marketPosition] = state.pieces[i].name + ", cost " + state.pieces[i].costUIString
 		}
 	}
 	
@@ -447,9 +447,12 @@ function drawMarket( state){
 	drawing.fillRect( MARKET_LOCATION.x, MARKET_LOCATION.y, MARKET_LOCATION.width, MARKET_LOCATION.height)
 	
 	// draw the pieces
-	drawing.fillStyle = "white"
+	const BUTTON_BUFFER = 3
 	for( let i = 0; i < market.length; i++){
-			drawing.fillText(market[i], MARKET_LOCATION.x, MARKET_LOCATION.y + MARKET_SLOT_HEIGHT * i + 20)
+		drawing.fillStyle = "orange"
+		drawing.fillRect( MARKET_LOCATION.x + BUTTON_BUFFER, MARKET_LOCATION.y + MARKET_SLOT_HEIGHT * i + BUTTON_BUFFER, MARKET_LOCATION.width - BUTTON_BUFFER * 2, MARKET_SLOT_HEIGHT - BUTTON_BUFFER * 2)
+		drawing.fillStyle = "black"
+		drawing.fillText(market[i], MARKET_LOCATION.x + BUTTON_BUFFER + 10, MARKET_LOCATION.y + MARKET_SLOT_HEIGHT * i + MARKET_SLOT_HEIGHT/2)
 	}
 	
 	

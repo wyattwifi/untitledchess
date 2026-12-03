@@ -70,7 +70,7 @@ export function getStartingState(){
 	let resultPieces = []
 	for( let i = 0; i < rawPieceData.length; i++){
 		let rawPiece = rawPieceData[i]
-		resultPieces.push({ name:rawPiece.name, position:resultPositions[i], actionString:rawPiece.action, purchaseCostString:rawPiece.purchaseCostFunction, effects:rawPiece.effects})
+		resultPieces.push({ name:rawPiece.name, position:resultPositions[i], actionString:rawPiece.action, purchaseCostString:rawPiece.purchaseCostFunction, effects:rawPiece.effects, costUIString:rawPiece.costUIString})
 	}
 	
 	

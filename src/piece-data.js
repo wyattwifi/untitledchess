@@ -187,184 +187,6 @@ movePieceInDirection( myPieceID, horizontalDirection)
 `,
 	effects: [],
 },
-/*{
-	name: "Battering Ram",
-	purchaseCostFunction: `havePlayerPay( playerID, 6)`,
-	costUIString:"$6",
-	simpleRule:"ACTION: Move (without capturing a piece $5 or more) like a Knight or a Queen.",
-	action: `
-let choice = getUserChoice( userID, "Pick a move type", createArray("Move orthogonally","Move diagonally"))
-if choice:
-	doRiderMove( userID, myPieceID, 1, 0)
-if !choice:
-	doRiderMove( userID, myPieceID, 1, 1)
-`,
-	// effects: [
-	// 	{
-	// 		replacedFunction:"capturePiece",
-	// 		newFunction:"capturePieceBatteringVariant",
-	// 	},
-	// ],
-},*/
-/*{
-	name: "Battering Ram",
-	cost: 6,
-	simpleRule:"ACTION: Move (without capturing a piece $5 or more) like a Knight or a Queen.",
-	action: `
-
-Actually this would be a lot simpler as an effect instead of an action
-#A lot of this is copy-pasted and then customized from the leaper and rider code
-
-
-let choice = getUserChoice( userID, "Pick a move type", createArray("Move Knightly","Move Queenly"))
-if !choice:
-	let firstAmount = 2
-	let secondAmount = 1
-	let firstDirection = getUserChoiceOfArray( userID, getAllOrthogonalDirections(),createArray(0,1,2,3), "Pick a direction")
-	let secondDirection = getUserChoiceOfArray( userID, getDirectionsPerpendicularToDirection( firstDirection),createArray(0,1), "Pick a secondary direction")
-	# walk along the path, making sure that each space is either empty, itself (because when it moves in it will also move out), or (on the last space only) a capturable enemy piece
-
-	for i in range(firstAmount):
-		let location = getPieceLocation( theMovingPieceId)
-		let newLocation = getLocOneSpaceInDirection( location, firstDirection)
-		
-		# if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself, or what if this is the last space in the path
-		# 	# a piece is there. The only way this can move there is if that piece is itself, or if 
-		# 	throwError("err")
-		
-		
-		# TODO do this better
-		if i == firstAmount - 1 & secondAmount == 0: #if it is the last square
-			captureAllPiecesAtLoc(newLocation)
-		
-		movePiece( theMovingPieceId, newLocation)
-			
-	for unused in range(secondAmount):
-		let location = getPieceLocation( theMovingPieceId)
-		let newLocation = getLocOneSpaceInDirection( location, secondDirection)
-# 		
-# 		if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself
-# 			# a piece is there. The only way this can move there is if that piece is itself, or if 
-# 			throwError()
-# 		
-		# TODO make sure there is not a friendly piece there that should not be jumped on
-		
-		
-		# TODO do this better
-		if unused == secondAmount - 1: #if it is the last square
-			captureAllPiecesAtLoc(newLocation)
-		
-		
-		movePiece( theMovingPieceId, newLocation)
-					
-					
-				
-				
-				
-
-
-if choice:
-	
-	
-	let firstAmount = 1
-	let secondAmount = 1
-	
-	let firstDirection = getUserChoiceOfArray( userID, getAllOrthogonalDirections(),createArray(0,1,2,3), "Pick a direction")
-	let secondDirection = getUserChoiceOfArray( userID, getDirectionsPerpendicularToDirection( firstDirection),createArray(0,1), "Pick a secondary direction")
-	# walk along the path, making sure that each space is either empty, itself (because when it moves in it will also move out), or (on the last space only) a capturable enemy piece
-
-	let done = 0 # this gets set to true/1 when a piece has been captured and it cant move any further
-	
-	for i in range(firstAmount):
-		let location = getPieceLocation( theMovingPieceId)
-		let newLocation = getLocOneSpaceInDirection( location, firstDirection)
-		
-		# if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself, or what if this is the last space in the path
-		# 	# a piece is there. The only way this can move there is if that piece is itself, or if 
-		# 	throwError("err")
-		
-		
-		# TODO do this better
-		if i == firstAmount - 1 & secondAmount == 0: #if it is the last square
-			if length(getPiecesAtLoc(newLocation)):
-				done = 1
-			captureAllPiecesAtLoc(newLocation)
-		
-		movePiece( theMovingPieceId, newLocation)
-			
-	for unused in range(secondAmount):
-		let location = getPieceLocation( theMovingPieceId)
-		let newLocation = getLocOneSpaceInDirection( location, secondDirection)
-# 		
-# 		if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself
-# 			# a piece is there. The only way this can move there is if that piece is itself, or if 
-# 			throwError()
-# 		
-		# TODO make sure there is not a friendly piece there that should not be jumped on
-		
-		
-		# TODO do this better
-		if unused == secondAmount - 1: #if it is the last square
-			if length(getPiecesAtLoc(newLocation)):
-				done = 1
-			captureAllPiecesAtLoc(newLocation)
-		
-		
-		movePiece( theMovingPieceId, newLocation)
-					
-					
-				
-	for abc in range(1000):
-		
-		if getUserChoice( userID, "Continue moving?", createArray("Continue","or not")) == 0 | done:
-			return 0
-		
-		for i in range(firstAmount):
-			let location = getPieceLocation( theMovingPieceId)
-			let newLocation = getLocOneSpaceInDirection( location, firstDirection)
-			
-			# if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself, or what if this is the last space in the path
-			# 	# a piece is there. The only way this can move there is if that piece is itself, or if 
-			# 	throwError("err")
-			
-			
-			# TODO do this better
-			if i == firstAmount - 1 & secondAmount == 0: #if it is the last square
-				if length(getPiecesAtLoc(newLocation)):
-					done = 1
-				captureAllPiecesAtLoc(newLocation)
-			
-			movePiece( theMovingPieceId, newLocation)
-				
-		for unused in range(secondAmount):
-			let location = getPieceLocation( theMovingPieceId)
-			let newLocation = getLocOneSpaceInDirection( location, secondDirection)
-	# 		
-	# 		if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself
-	# 			# a piece is there. The only way this can move there is if that piece is itself, or if 
-	# 			throwError()
-	# 		
-			# TODO make sure there is not a friendly piece there that should not be jumped on
-			
-			
-			# TODO do this better
-			if unused == secondAmount - 1: #if it is the last square
-				if length(getPiecesAtLoc(newLocation)):
-					done = 1
-				captureAllPiecesAtLoc(newLocation)
-			
-			
-			movePiece( theMovingPieceId, newLocation)
-						
-						
-					
-					
-
-
-
-`,
-			effects: [],
-},*/
 {
 	name: "Brick",
 	purchaseCostFunction: `havePlayerPay( playerID, 2)`,
@@ -421,9 +243,9 @@ if !choice:
 },
 {
 	name: "Phone",
-	purchaseCostFunction: `havePlayerPay( playerID, 1)`,
-	costUIString:"$1",
-	simpleRule:"ACTION: Move up to two spaces perpendicularly.",
+	purchaseCostFunction: `havePlayerPay( playerID, 4)`,
+	costUIString:"$4",
+	simpleRule:"ACTION: Repeat 2 times: Move and capture like a piece next to this.",
 	action: `
 for i in range(2):
 	let thisPieceLoc = state["pieces"][myPieceID]["position"]
@@ -436,6 +258,6 @@ for i in range(2):
 	
 	pieceToCopy["actionFunction"]( userID, myPieceID)
 `,
-			effects: [],
+	effects: [],
 },
 ]

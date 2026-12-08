@@ -4,7 +4,7 @@ export const rawPieceData = [
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	action: `
-let choice = getUserChoice( userID, "Pick a move type",createArray("Move orthogonally","Move diagonally"))
+let choice = getUserChoice( userID, "Pick a move type",["Move orthogonally","Move diagonally"])
 if choice:
 	doLeaperMove( userID, myPieceID, 1, 0)
 if !choice:
@@ -17,7 +17,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	action: `
-let choice = getUserChoice( userID, "Pick a move type", createArray("Move orthogonally","Move diagonally"))
+let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 if choice:
 	doLeaperMove( userID, myPieceID, 1, 0)
 if !choice:
@@ -103,7 +103,7 @@ if !choice:
 	costUIString:"$7",
 	simpleRule:"ACTION: Move any number of spaces vertically, horizontally, or diagonally.",
 	action: `
-let choice = getUserChoice( userID, "Pick a move type", createArray("Move orthogonally","Move diagonally"))
+let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 if choice:
 	doRiderMove( userID, myPieceID, 1, 0)
 if !choice:
@@ -133,11 +133,11 @@ if !choice:
 	costUIString:"$17",
 	simpleRule:"ACTION: Move like a Queen or Knight, then capture all oponent pieces adjacent to this.",
 	action: `
-let choice = getUserChoice( userID, "Pick a move type", createArray("Move Knightly","Move Queenly"))
+let choice = getUserChoice( userID, "Pick a move type", ["Move Knightly","Move Queenly"])
 if choice:
 	doLeaperMove( userID, myPieceID, 2, 1)
 if !choice:
-	let choice2 = getUserChoice( userID, "Pick a move type", createArray("Move orthogonally","Move diagonally"))
+	let choice2 = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 	if choice2:
 		doRiderMove( userID, myPieceID, 1, 0)
 	if !choice2:
@@ -157,7 +157,7 @@ for loc in getAllAdjacentLocs(getPieceLocation(myPieceID)):
 
 #First, move any even number of spaces vertically
 
-let choice = getUserChoice( userID, "Pick move up or down", createArray("Up","Down"))
+let choice = getUserChoice( userID, "Pick move up or down", ["Up","Down"])
 let verticalDirection = "placeholder"
 if choice:
 	verticalDirection = 0 #North
@@ -168,7 +168,7 @@ let done = 0
 let i = 0
 for unused in range(100):
 	if !done:
-		done = getUserChoice( userID, "Continue moving?", createArray("Continue","or not")) == 1
+		done = getUserChoice( userID, "Continue moving?", ["Continue","or not"]) == 1
 	if !done: # We need to have a 2nd condition here (even though it is exacly the same as the last condition) because the player could stop moving without moving at all yet, and done would have just been set. We need to do this because 0 is an even number
 		movePieceInDirection( myPieceID, verticalDirection)
 		i = i + 1
@@ -180,7 +180,7 @@ if mod( i, 2):
 #Now, move 1 space horizontally
 
 
-let horizontalDirection = getUserChoiceOfArray( userID, createArray( 1, 3), createArray("East","West"), "Pick move left or right")
+let horizontalDirection = getUserChoiceOfArray( userID, [ 1, 3], ["East","West"], "Pick move left or right")
 movePieceInDirection( myPieceID, horizontalDirection)
 
 
@@ -233,7 +233,7 @@ givePlayerMoney( userID, 1)`,
 	costUIString:"$1",
 	simpleRule:"ACTION: Move up to two spaces perpendicularly.",
 	action: `
-let choice = getUserChoice( userID, "Pick a move type", createArray("Move 1","Move 2"))
+let choice = getUserChoice( userID, "Pick a move type", ["Move 1","Move 2"])
 if choice:
 	doLeaperMove( userID, myPieceID, 1, 0)
 if !choice:

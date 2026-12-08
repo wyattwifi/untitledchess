@@ -267,6 +267,30 @@ export function parse(tokenList){
 					return {success:false}
 				}
 				break}
+				
+			case "LBRACKET":{
+				// it is an array declaration
+				// it is of the form LBRACKET expression [COMMA expression]* RBRACKET
+				// the stuff already consumed the first bracket, so we just do the stuff after that
+				
+				
+				const elementsRaw = parseArrayOfSymbols(grammar["arrayDeclarationBesidesFirstBracket"].raw)
+				
+				if (!elementsRaw.success) {
+					return {success: false}
+				}
+				
+				const elements = polishParse({name:"arrayDeclarationBesidesFirstBracket",contents:elementsRaw.contents}) //.map(a=>a.contents)
+				
+				
+				left = {
+					op: "arrayDeclaration",
+					elements: elements,
+					bytesPerElement:1,//WARNING this needs some work, for now it is actually more like ints per element
+				}
+				
+				break}
+				
 			default:{
 				registerError( "identifier, number, minus, string or lparen", peek())
 				return {success:false}}

@@ -258,9 +258,9 @@ def getUserChoiceOfArray( userID, array, explanations, title):
 
 def getDirectionsPerpendicularToDirection( directionIn):
 	if directionIn == 0 | directionIn == 2:
-		return createArray( 1, 3)
+		return [ 1, 3]
 	if directionIn == 1 | directionIn == 3:
-		return createArray( 0, 2)
+		return [ 0, 2]
 
 
 

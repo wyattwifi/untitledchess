@@ -8,8 +8,8 @@
 
 def doLeaperMove( userID, theMovingPieceId, firstAmount, secondAmount):
 
-	let firstDirection = getUserChoiceOfArray( userID, getAllOrthogonalDirections(),createArray(0,1,2,3), "Pick a direction")
-	let secondDirection = getUserChoiceOfArray( userID, getDirectionsPerpendicularToDirection( firstDirection),createArray(0,1), "Pick a secondary direction")
+	let firstDirection = getUserChoiceOfArray( userID, getAllOrthogonalDirections(), [0,1,2,3], "Pick a direction")
+	let secondDirection = getUserChoiceOfArray( userID, getDirectionsPerpendicularToDirection( firstDirection),[0,1], "Pick a secondary direction")
 	# walk along the path, making sure that each space is either empty, itself (because when it moves in it will also move out), or (on the last space only) a capturable enemy piece
 
 	for i in range(firstAmount):
@@ -55,8 +55,8 @@ def doLeaperMove( userID, theMovingPieceId, firstAmount, secondAmount):
 
 def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 
-	let firstDirection = getUserChoiceOfArray( userID, getAllOrthogonalDirections(),createArray(0,1,2,3), "Pick a direction")
-	let secondDirection = getUserChoiceOfArray( userID, getDirectionsPerpendicularToDirection( firstDirection),createArray(0,1), "Pick a secondary direction")
+	let firstDirection = getUserChoiceOfArray( userID, getAllOrthogonalDirections(),[0,1,2,3], "Pick a direction")
+	let secondDirection = getUserChoiceOfArray( userID, getDirectionsPerpendicularToDirection( firstDirection),[0,1], "Pick a secondary direction")
 	# walk along the path, making sure that each space is either empty, itself (because when it moves in it will also move out), or (on the last space only) a capturable enemy piece
 
 	let done = 0 # this gets set to true/1 when a piece has been captured and it cant move any further
@@ -102,7 +102,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 				
 	for abc in range(1000):
 		
-		if getUserChoice( userID, "Continue moving?", createArray("Continue","or not")) == 0 | done:
+		if getUserChoice( userID, "Continue moving?", ["Continue","or not"]) == 0 | done:
 			return 0
 		
 		for i in range(firstAmount):

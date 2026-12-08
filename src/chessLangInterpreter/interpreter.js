@@ -205,6 +205,7 @@ let currentSimThreads = []
 // {type:"unconditionalJump", destination:integer}
 // {type:"nop"} - No OPeration
 //{type:"return",value:variableName}
+//{type:"assignFromArrayDeclaration", lval:name of variable to store the new array in, elementVariableNames:array of the names of variables to group their values together into this array}
 
 //WIP
 //TODO i forgot i need to support setting arrays too, not just reading from them. Hence it needs references, because array can be in arrays
@@ -325,6 +326,11 @@ class Universe{
 					break
 				case "assignFromLiteral":{
 					this.setVariable(instruction.lval,  instruction.rval)
+					thisFrame.instructionPointer++
+					break}
+				case "assignFromArrayDeclaration":{
+					let newArray = instruction.elementVariableNames.map(name=>this.getVariable(name))
+					this.setVariable(instruction.lval,  newArray)
 					thisFrame.instructionPointer++
 					break}
 				case "nop":{

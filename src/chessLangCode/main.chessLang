@@ -161,7 +161,7 @@ def buyPhase( playerID):
 		buyPiece( playerID, choice)
 
 def getAllLocs():
-	let result = createEmptyArray()
+	let result = []#createEmptyArray()
 	for i in range(8):
 		for j in range(8):
 			let loc = createEmptyArray()

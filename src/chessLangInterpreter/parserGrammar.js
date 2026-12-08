@@ -232,5 +232,29 @@ export let grammar = {
 			}
 		}
 	},
+	arrayDeclarationBesidesFirstBracket:{
+		raw:[
+			// {type:"token",tokenType:"LBRACKET"},// the expression stuff already consumest that
+			{type:"group", subgroup:[
+				{type:"subrule", subrule:"expression"},
+				{type:"group", subgroup:[
+					{type:"token", tokenType:"COMMA"},
+					{type:"subrule", subrule:"expression"}
+				],repeatZeroOrMore:true},
+			], optional:true},
+			{type:"token",tokenType:"RBRACKET"},
+		],
+		polish: rawParse => {
+			
+			let elements = []
+			if( rawParse[0]){
+				elements = [ rawParse[0][0].contents]
+				for( let i = 0; i < rawParse[0][1].length; i++){
+					elements.push( rawParse[0][1][i][1].contents)
+				}
+			}
+			return elements
+		}
+	},
 }
 

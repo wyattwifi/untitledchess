@@ -53,7 +53,7 @@ function astToBytecodeForArrayOfStatements( statements){
 					lvalName = statement.lVal
 				}
 				
-				
+				console.log( statement.lVal)
 				
 				resultCode.push({type:"assignFromVariable", lval:lvalName, rval:expressionLowered.resultVariableName })//TODO don't know the format have in right format if not string or whatever
 				break
@@ -255,6 +255,23 @@ function getBytecodeOfExpression( expressionAst){
 				bytecodeInstructions: resultBytecode,
 				resultVariableName: resultVariableName,
 			}
+		}
+		case "arrayDeclaration":{
+			
+			let resultName = getNewUniqueIdentifier()
+			let resultCode = []
+			
+			let elementNames = []
+			for( let element of expressionAst.elements){
+				
+				let stuffToGetElement = getBytecodeOfExpression(element)
+				
+				resultCode.push(...stuffToGetElement.bytecodeInstructions)
+				elementNames.push(stuffToGetElement.resultVariableName)
+			}
+			resultCode.push({type:"assignFromArrayDeclaration", lval:resultName, elementVariableNames:elementNames})
+			
+			return {bytecodeInstructions:resultCode,resultVariableName:resultName}
 		}
 		case "number":{
 			let name = getNewUniqueIdentifier()

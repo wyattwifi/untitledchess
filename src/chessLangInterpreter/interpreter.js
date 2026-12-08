@@ -320,7 +320,6 @@ class Universe{
 			
 			switch (instruction.type){
 				case "assignFromVariable":{
-					let localVars = thisFrame.localVariables
 					
 					// Currently, the only lval that this accepts is an expression of a variable
 					let lval = instruction.lval.contents
@@ -328,35 +327,31 @@ class Universe{
 						throw new InternalCompilerError("Invalid Assignment LVal!")
 					}
 					
-					localVars[lval] = localVars[instruction.rval]
+					this.setVariable(lval,  this.getVariable(instruction.rval))
 					thisFrame.instructionPointer++
 					break}
 				case "assignFromArrayAcces":{
-					let localVars = thisFrame.localVariables
 					let indexVariableName = instruction.index
-					let indexValue = localVars[indexVariableName]
-					let theArrayItself = localVars[instruction.nameOfVarHoldingArray]
+					let indexValue = this.getVariable(indexVariableName)
+					let theArrayItself = this.getVariable(instruction.nameOfVarHoldingArray)
 					
 					
-					localVars[instruction.lval] = theArrayItself[indexValue]
+					this.setVariable(instruction.lval,  theArrayItself[indexValue])
 					thisFrame.instructionPointer++
 					break}
 					break
 				case "assignFromLiteral":{
-					let localVars = thisFrame.localVariables
-					localVars[instruction.lval] = instruction.rval
+					this.setVariable(instruction.lval,  instruction.rval)
 					thisFrame.instructionPointer++
 					break}
 				case "nop":{
 					thisFrame.instructionPointer++
 					break}
 				case "assignFromLiteralString":{
-					let localVars = thisFrame.localVariables
-					localVars[instruction.lval] = instruction.rval
+					this.setVariable(instruction.lval,  instruction.rval)
 					thisFrame.instructionPointer++
 					break}
 				case "assignFromFunctionCall":{
-					let localVars = thisFrame.localVariables
 					
 					let isDoneAlready = false
 					
@@ -365,15 +360,15 @@ class Universe{
 					
 					// first, we need to check if it is one of the built-in API functions
 					for( let i = 0; i < BUILT_IN_API.length; i++){
-						if(BUILT_IN_API[i].name == localVars[instruction.varHoldingFunctionName]){
-							localVars[instruction.lval] = await BUILT_IN_API[i].effect(...instruction.parameters.map(i=>localVars[i]))
+						if(BUILT_IN_API[i].name == this.getVariable(instruction.varHoldingFunctionName)){
+							this.setVariable(instruction.lval,  await BUILT_IN_API[i].effect(...instruction.parameters.map(i=>this.getVariable(i))))
 							thisFrame.instructionPointer++ // we need to do this now because there is not all that interesting instruction pointer stack stuff as with a normal function call. instead it is just like a normal statement
 							isDoneAlready = true
 						}
 					}
 					for( let i = 0; i < BUILT_IN_API.length; i++){
 						if(BUILT_IN_API[i].name == instruction.varHoldingFunctionName){
-							localVars[instruction.lval] = await BUILT_IN_API[i].effect(...instruction.parameters.map(i=>localVars[i]))
+							this.setVariable(instruction.lval,  await BUILT_IN_API[i].effect(...instruction.parameters.map(i=>this.getVariable(i))))
 							thisFrame.instructionPointer++ // we need to do this now because there is not all that interesting instruction pointer stack stuff as with a normal function call. instead it is just like a normal statement
 							isDoneAlready = true
 						}
@@ -385,51 +380,50 @@ class Universe{
 					
 					// now we know that it is not a built in api function
 					
-					if( localVars[instruction.varHoldingFunctionName]){
+					if( this.getVariable(instruction.varHoldingFunctionName)){
 						
-						this.jumpToFunction(localVars[instruction.varHoldingFunctionName], instruction.parameters.map(i=>localVars[i]))// jumpToFunction expects the literal values of the parameters, while the bytecode instruction gives the variable names
+						this.jumpToFunction(this.getVariable(instruction.varHoldingFunctionName), instruction.parameters.map(i=>this.getVariable(i)))// jumpToFunction expects the literal values of the parameters, while the bytecode instruction gives the variable names
 					} else {
-						this.jumpToFunction(instruction.varHoldingFunctionName, instruction.parameters.map(i=>localVars[i]))
+						this.jumpToFunction(instruction.varHoldingFunctionName, instruction.parameters.map(i=>this.getVariable(i)))
 					}
 					
 					// setting the variable to the return value will be handled when the function returns
 					// incrementing the instructionPointer will be handled when the function returns
 					break}
 				case "assignMath":{
-					let localVars = thisFrame.localVariables
 					switch( instruction.operation){
 						case "+":
-							localVars[instruction.lval] = localVars[instruction.lOperand] + localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) + this.getVariable(instruction.rOperand))
 							break
 						case "-":
-							localVars[instruction.lval] = localVars[instruction.lOperand] - localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) - this.getVariable(instruction.rOperand))
 							break
 						case "TESTLESSTHAN":
-							localVars[instruction.lval] = localVars[instruction.lOperand] < localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) < this.getVariable(instruction.rOperand))
 							break
 						case "TESTGREATERTHAN":
-							localVars[instruction.lval] = localVars[instruction.lOperand] > localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) > this.getVariable(instruction.rOperand))
 							break
 						case "TESTLESSTHANOREQUALTO":
-							localVars[instruction.lval] = localVars[instruction.lOperand] <= localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) <= this.getVariable(instruction.rOperand))
 							break
 						case "TESTGREATERTHANOREQUALTO":
-							localVars[instruction.lval] = localVars[instruction.lOperand] >= localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) >= this.getVariable(instruction.rOperand))
 							break
 						case "OR":
-							localVars[instruction.lval] = localVars[instruction.lOperand] || localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) || this.getVariable(instruction.rOperand))
 							break
 						case "AND":
-							localVars[instruction.lval] = localVars[instruction.lOperand] && localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) && this.getVariable(instruction.rOperand))
 							break
 						case "TESTEQUAL":
-							localVars[instruction.lval] = localVars[instruction.lOperand] == localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) == this.getVariable(instruction.rOperand))
 							break
 						case "ASTERISK":
-							localVars[instruction.lval] = localVars[instruction.lOperand] * localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) * this.getVariable(instruction.rOperand))
 							break
 						case "SLASH":
-							localVars[instruction.lval] = localVars[instruction.lOperand] / localVars[instruction.rOperand]
+							this.setVariable(instruction.lval,  this.getVariable(instruction.lOperand) / this.getVariable(instruction.rOperand))
 							break
 						default:
 							throw new Error("invalid opcode math operation: " + instruction.operation)
@@ -469,8 +463,7 @@ class Universe{
 							}
 							break}
 						case "return":{
-							let localVars = thisFrame.localVariables
-							localVars["r"] = localVars[instruction.value]
+							this.setVariable("r", this.getVariable(instruction.value))
 							thisFrame.instructionPointer = this.getBytecodeWrapperOfFunction( thisFrame.functionName).statements.length
 							break}
 						default:
@@ -519,11 +512,10 @@ class Universe{
 			
 			let newFrame = this.stack[this.stack.length - 1]
 			
-			let localVars = newFrame.localVariables
 			let instructionWeReturnTo = this.getBytecodeWrapperOfFunction( newFrame.functionName).statements[ newFrame.instructionPointer]
 			
 			
-			localVars[instructionWeReturnTo.lval] = returnValue
+			this.setVariable(instructionWeReturnTo.lval, returnValue)
 			
 			newFrame.instructionPointer++
 			
@@ -541,6 +533,16 @@ class Universe{
 		}
 		console.log( this.stack, this.bytecode)
 		throw new Error("error function " + functionName + " does not exist")
+	}
+	
+	getVariable( name){
+		let thisFrame = this.stack[this.stack.length - 1]
+		return thisFrame.localVariables[name]
+	}
+	
+	setVariable( name, value){
+		let thisFrame = this.stack[this.stack.length - 1]
+		thisFrame.localVariables[name] = value
 	}
 }
 

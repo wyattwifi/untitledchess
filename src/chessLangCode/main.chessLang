@@ -87,7 +87,7 @@ def main():
 		
 		let choice = getUserChoice( WHITE_ID, "Pick an action", viableChoices)
 		
-		setState(viableChoices[choice]) #TODO i should be able to just do state = blablabla, but that does not work for now with the interpreter
+		state = viableChoices[choice]
 		
 		uiUpdateState()
 		
@@ -111,7 +111,7 @@ def main():
 		
 		
 		let choice2 = getUserChoice( BLACK_ID, "Pick an action", viableChoices2)
-		setState(viableChoices2[choice2]) #TODO i should be able to just do state = blablabla, but that does not work for now with the interpreter
+		state = viableChoices2[choice2]
 		
 		
 		uiUpdateState()
@@ -212,7 +212,7 @@ def buyPiece( playerID, placeInMarket):
 	if length(viableChoices) > 1:
 		throwError("TODO not supported yet")
 	
-	setState(viableChoices[0]) #TODO i should be able to just do state = blablabla, but that does not work for now with the interpreter
+	state = viableChoices[0]
 	
 	piece = getMarket()[placeInMarket] #we need to reset it because it no longer corresponds to the actual piece because the state has been reset TODO make it so this is not needed
 	

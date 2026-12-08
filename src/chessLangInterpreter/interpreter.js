@@ -14,14 +14,6 @@ class ChessLangStandardLibraryError extends Error{
 //TODO chessLang does not support assigning to arrays
 
 
-function fixStateRefrences(thread){
-	for( let i = 0; i < thread.stack.length; i++){
-		let frame = thread.stack[i]
-		frame.localVariables["state"] = thread.state
-	}
-}
-
-
 let BUILT_IN_API = [
 	{
 		name:"print",
@@ -69,13 +61,6 @@ let BUILT_IN_API = [
 		name:"createArray",
 		effect: async function( ...values){
 			return values
-		}
-	},
-	{
-		name:"setState",
-		effect: async function( newState){
-			currentRunningUniverse.state = newState
-			fixStateRefrences(currentRunningUniverse)
 		}
 	},
 	{
@@ -138,7 +123,6 @@ let BUILT_IN_API = [
 			a.idNum = Math.random()
 			a.jumpToFunction(functionToCall, parameters)
 			
-			fixStateRefrences(a)
 			
 			while(currentSimThreads.length > 0){
 				
@@ -177,7 +161,6 @@ let BUILT_IN_API = [
 					newThread.stack = structuredClone(currentRunningUniverse.stack)
 					currentSimThreads.push(newThread)
 					
-					fixStateRefrences(newThread)
 					
 					// now we need to run the rest of the instruction, since it is not mid-instruction currently
 					let t = newThread // for easy typing
@@ -537,11 +520,22 @@ class Universe{
 	
 	getVariable( name){
 		let thisFrame = this.stack[this.stack.length - 1]
+		
+		if( name == "state"){ // handle the special, built-in "state" variable
+			return this.state
+		}
+		
 		return thisFrame.localVariables[name]
 	}
 	
 	setVariable( name, value){
 		let thisFrame = this.stack[this.stack.length - 1]
+		
+		if( name == "state"){ // handle the special, built-in "state" variable
+			this.state = value
+			return
+		}
+		
 		thisFrame.localVariables[name] = value
 	}
 }

@@ -17,14 +17,13 @@ class ChessLangStandardLibraryError extends Error{
 let BUILT_IN_API = [
 	{
 		name:"print",
-		argTypes:["string"],
 		effect: async function(a){
 			console.warn( "Print function used for debugging: " + a)
 			console.warn( "Or, if this is more helpful,: " + JSON.stringify(a))
 		}
 	},
 	{
-		name:"length",
+		name:"getLength", //NOTE: having it just be called "length" fails because when you call "localVariables["length"] = something", Javascript complains
 		effect: async function(a){
 			return a.length
 		}
@@ -58,24 +57,12 @@ let BUILT_IN_API = [
 		}
 	},
 	{
-		name:"createArray",
-		effect: async function( ...values){
-			return values
-		}
-	},
-	{
 		name:"endGame",
 		effect: async function( message){
 			console.log(message)
 			let p = document.createElement("p")
 			p.innerHTML = message
 			document.body.appendChild(p)
-		}
-	},
-	{
-		name:"createEmptyArray",
-		effect: async function( unused){
-			return []
 		}
 	},
 	{
@@ -273,7 +260,16 @@ class Universe{
 			localVariables[a.paramNames[i]] = parameterValues[i]
 		}
 		
-		localVariables["state"] = this.state // there is not a built-in way to handle global variables, so we just set it here
+		// now, it is set up so that all the functions set variables with the same name to hold themselves. Do that here:
+		for( let fun of this.bytecode){
+			localVariables[fun.name] = fun.name
+		}
+		// now, do it for the standard library
+		for( let fun of BUILT_IN_API){
+			localVariables[fun.name] = fun.name
+		}
+		
+		
 		
 		this.stack.push({
 			functionName:functionName,
@@ -305,13 +301,7 @@ class Universe{
 			switch (instruction.type){
 				case "assignFromVariable":{
 					
-					// Currently, the only lval that this accepts is an expression of a variable
-					let lval = instruction.lval.contents
-					if( lval === undefined || instruction.lval.op != "variable"){
-						throw new InternalCompilerError("Invalid Assignment LVal!")
-					}
-					
-					this.setVariable(lval,  this.getVariable(instruction.rval))
+					this.setVariable(instruction.lval,  this.getVariable(instruction.rval))
 					thisFrame.instructionPointer++
 					break}
 				case "assignFromArrayAcces":{
@@ -355,13 +345,6 @@ class Universe{
 							isDoneAlready = true
 						}
 					}
-					for( let i = 0; i < BUILT_IN_API.length; i++){
-						if(BUILT_IN_API[i].name == instruction.varHoldingFunctionName){
-							this.setVariable(instruction.lval,  await BUILT_IN_API[i].effect(...instruction.parameters.map(i=>this.getVariable(i))))
-							thisFrame.instructionPointer++ // we need to do this now because there is not all that interesting instruction pointer stack stuff as with a normal function call. instead it is just like a normal statement
-							isDoneAlready = true
-						}
-					}
 					
 					if( isDoneAlready){
 						break
@@ -369,12 +352,7 @@ class Universe{
 					
 					// now we know that it is not a built in api function
 					
-					if( this.getVariable(instruction.varHoldingFunctionName)){
-						
-						this.jumpToFunction(this.getVariable(instruction.varHoldingFunctionName), instruction.parameters.map(i=>this.getVariable(i)))// jumpToFunction expects the literal values of the parameters, while the bytecode instruction gives the variable names
-					} else {
-						this.jumpToFunction(instruction.varHoldingFunctionName, instruction.parameters.map(i=>this.getVariable(i)))
-					}
+					this.jumpToFunction(this.getVariable(instruction.varHoldingFunctionName), instruction.parameters.map(i=>this.getVariable(i)))// jumpToFunction expects the literal values of the parameters, while the bytecode instruction gives the variable names
 					
 					// setting the variable to the return value will be handled when the function returns
 					// incrementing the instructionPointer will be handled when the function returns

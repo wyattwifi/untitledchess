@@ -113,7 +113,7 @@ function desugarForLoopsOfStatementArray( arrayOfStatements){
 			let newCondition = {
 				op:"TESTLESSTHAN",
 				left:{op:"variable",contents:counterVariableName},
-				right:{op:"functionCall", theFunction:{op:"variable", contents:"length"}, args:[{op:"variable", contents:arrayOfIterableVariableName}]}
+				right:{op:"functionCall", theFunction:{op:"variable", contents:"getLength"}, args:[{op:"variable", contents:arrayOfIterableVariableName}]}
 			}
 			
 			

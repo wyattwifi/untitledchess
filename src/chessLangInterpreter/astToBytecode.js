@@ -45,17 +45,12 @@ function astToBytecodeForArrayOfStatements( statements){
 				resultCode.push(...expressionLowered.bytecodeInstructions)
 				
 				
-				//TODO this should be done better. The AST should not be so complicated that we need to do this
-				let lvalName
-				if( statement.lVal.name){
-					lvalName = statement.lVal.contents.contents
-				} else {
-					lvalName = statement.lVal
+				//TODO currently this only supports assigning to a variable, not an array or object
+				if( statement.lVal.op != "variable"){
+					throw "TODO not yet support assigning to things other than variables"
 				}
 				
-				console.log( statement.lVal)
-				
-				resultCode.push({type:"assignFromVariable", lval:lvalName, rval:expressionLowered.resultVariableName })//TODO don't know the format have in right format if not string or whatever
+				resultCode.push({type:"assignFromVariable", lval:statement.lVal.contents, rval:expressionLowered.resultVariableName })//TODO don't know the format have in right format if not string or whatever
 				break
 			}
 			case "if":{
@@ -201,13 +196,7 @@ function getBytecodeOfExpression( expressionAst){
 			}
 			
 			let stuffToGetFunctionName = getBytecodeOfExpression( expressionAst.theFunction)
-			/*
-			// it is needed to store it in another variable because of the functioncall setup for now. It assumes that the function name will be stored in a variable
-			let resultVariableName = getNewUniqueIdentifier()
-			return {bytecodeInstructions:[
-				{type:"assignFromVariable", lval:resultVariableName, rval:expressionAst.contents }
-			],resultVariableName:resultVariableName}*/
-			
+			//NOTE: Most of the time, this will be assuming that for each function there is a variable of the same name holding that function.
 			
 			
 			let varHoldingFunctionName = stuffToGetFunctionName.resultVariableName
@@ -217,12 +206,6 @@ function getBytecodeOfExpression( expressionAst){
 			
 			
 			resultBytecode.push({type:"assignFromFunctionCall", lval:resultVariableName, varHoldingFunctionName:varHoldingFunctionName, parameters:paramExpressionsLowered.map(i=>i.resultVariableName)})
-			
-			// copied here for reference from bytecode instruction list:
-			// {type:"assignFromArrayAcces", lval:stringName, varHoldingArrayName:string,index:variableName}
-			// {type:"assignFromFunctionCall", lval:stringName, varHoldingFunctionName:string,parameters:[variableNames]}
-			// {type:"assignFromLiteralString", lval:varName, rval:string}
-			
 			
 			return {
 				bytecodeInstructions: resultBytecode,

@@ -21,7 +21,7 @@ def canPieceLandOnSpaceWithoutCapturing( piece, loc):
 	#By default, it can only land on it if there are no pieces on it that it cannot capture
 	let piecesAtLoc = getPiecesAtLoc(loc)
 	
-	if length( piecesAtLoc) > 0:
+	if getLength( piecesAtLoc) > 0:
 		return 0
 	return 1
 
@@ -69,10 +69,10 @@ def capturePiece( pieceID):
 
 
 def getAllAdjacentPieces( loc):
-	let result = createEmptyArray()
+	let result = []
 	for adjLoc in getAllAdjacentLocs(loc):
 		for pieceID in getPiecesAtLoc( adjLoc):
-			assignArray( result, length(result), state["pieces"][pieceID])
+			assignArray( result, getLength(result), state["pieces"][pieceID])
 	return result
 
 
@@ -90,7 +90,7 @@ def moveWithoutCapturing( piece, direction):
 
 
 def putCardOnTopOfStack( piece):
-	let stackLength = length(getStack())
+	let stackLength = getLength(getStack())
 	assignArray( piece["position"], "inMarket", 0)
 	assignArray( piece["position"], "onBoard", 0)
 	assignArray( piece["position"], "inStack", 1)
@@ -100,7 +100,7 @@ def putCardOnTopOfStack( piece):
 
 def getAllAdjacentLocs(loc):
 	let dirs = getAllDirections()
-	let locs = createEmptyArray()
+	let locs = []
 	let i = 0
 	for dir in dirs:
 		assignArray( locs, i, getLocOneSpaceInDirectionErrorless( loc, dir))
@@ -176,7 +176,7 @@ def getForwardDirection( piece):
 # WARNING for some unknown reason, using the name "filter" insetad of "filterA" makes it fail with an error
 #TODO make it be so that it is called like filterA( array, functionName) instead of filterA( array, functionNameString)
 def filterA( arrayIn, condition):
-	let newArray = createEmptyArray()
+	let newArray = []
 	let i = 0
 	for item in arrayIn:
 		if condition(item):
@@ -189,7 +189,7 @@ def filterA( arrayIn, condition):
 
 # WARNING for some unknown reason, using the name "filter" insetad of "filterA" makes it fail with an error
 def mapA( arrayIn, theFunction):
-	let newArray = createEmptyArray()
+	let newArray = []
 	let i = 0
 	for item in arrayIn:
 		assignArray( newArray, i, theFunction(item))
@@ -206,7 +206,7 @@ def assertLocIsOnBoard(loc):
 
 
 def getAllPiecesOnBoardIDs():
-	let result = createEmptyArray()
+	let result = []
 	let i = 0
 	let j = 0
 	for piece in state["pieces"]:
@@ -218,7 +218,7 @@ def getAllPiecesOnBoardIDs():
 
 
 def getAllPiecesOnBoardOfCertainColorIDs( userID):
-	let result = createEmptyArray()
+	let result = []
 	let i = 0
 	let j = 0
 	for piece in state["pieces"]:
@@ -270,7 +270,7 @@ def getPieceLocation( pieceID):
 
 #WARNING this returns piece IDs, not pieces
 def getPiecesAtLoc( loc):
-	let result = createEmptyArray()
+	let result = []
 	let i = 0
 	let j = 0
 	for piece in state["pieces"]:

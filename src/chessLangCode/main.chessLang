@@ -33,7 +33,7 @@ def getMoneyPlayerHas( playerID):
 
 def givePlayerMoney( playerID, amount):
 	for i in range(amount):
-		assignArray( state["coinLocations"], length(state["coinLocations"]), playerID)
+		assignArray( state["coinLocations"], getLength(state["coinLocations"]), playerID)
 
 def havePlayerPay( playerID, amount):
 	
@@ -80,7 +80,7 @@ def main():
 		let choices = simulateAllChoicesInFunction("doPlayerTurn", WHITE_ID)
 		
 		let viableChoices = filterA( choices, "isNotErr")
-		if length(viableChoices) == 0:
+		if getLength(viableChoices) == 0:
 			endGame("Stalemate")
 			return "Stalemate"
 		
@@ -105,7 +105,7 @@ def main():
 		let choices2 = simulateAllChoicesInFunction("doPlayerTurn", BLACK_ID)
 		
 		let viableChoices2 = filterA( choices2, "isNotErr")
-		if length(viableChoices2) == 0:
+		if getLength(viableChoices2) == 0:
 			endGame("Stalemate")
 			return "Stalemate"
 		
@@ -129,7 +129,7 @@ def main():
 #TODO hinting to the UI where each move starts and ends could be done better
 def doPlayerTurn(playerID):
 	
-	let idOfPieceToMove = getUserChoiceOfArray( playerID, getAllPiecesOnBoardOfCertainColorIDs(playerID), range(length(getAllPiecesOnBoardOfCertainColorIDs(playerID))), "Pick a piece to move" )
+	let idOfPieceToMove = getUserChoiceOfArray( playerID, getAllPiecesOnBoardOfCertainColorIDs(playerID), range(getLength(getAllPiecesOnBoardOfCertainColorIDs(playerID))), "Pick a piece to move" )
 	
 	
 	# UI hint stuff
@@ -152,19 +152,19 @@ def buyPhase( playerID):
 	for i in range(1000):
 		
 		let options = getMarket()
-		assignArray( options, length(options), "Done")
+		assignArray( options, getLength(options), "Done")
 		let choice = getUserChoice( playerID, "Market", options)
 		
-		if choice == length(options) - 1:
+		if choice == getLength(options) - 1:
 			return 1
 		
 		buyPiece( playerID, choice)
 
 def getAllLocs():
-	let result = []#createEmptyArray()
+	let result = []
 	for i in range(8):
 		for j in range(8):
-			let loc = createEmptyArray()
+			let loc = []
 			assignArray( loc, "x", i)
 			assignArray( loc, "y", j)
 			assignArray( result, i + j * 8, loc)
@@ -172,12 +172,12 @@ def getAllLocs():
 
 
 def getAllLocsABoughtPieceCanGo( playerID):
-	let result = createEmptyArray()
+	let result = []
 	for loc in getAllLocs():
 		if playerID == 0 & loc["y"] < 2:
-			assignArray( result, length(result), loc)
+			assignArray( result, getLength(result), loc)
 		if playerID == 1 & loc["y"] > 5:
-			assignArray( result, length(result), loc)
+			assignArray( result, getLength(result), loc)
 	
 	result = filterA( result, "isLocOccupied")
 	
@@ -185,7 +185,7 @@ def getAllLocsABoughtPieceCanGo( playerID):
 
 
 def isLocOccupied( loc):
-	return length(getPiecesAtLoc( loc)) == 0
+	return getLength(getPiecesAtLoc( loc)) == 0
 
 
 def payCostOfBuyingPiece( playerID, piece):
@@ -204,12 +204,12 @@ def buyPiece( playerID, placeInMarket):
 	
 	#There could be a user choice within the cost function, so account for that possibility
 	let viableChoices = filterA( resultStates, "isNotErr")
-	if length(viableChoices) == 0:
+	if getLength(viableChoices) == 0:
 		#There are no cases where the player can pay the cost
 		print("cant buy that, too expensive")
 		return 1 #return without actually buying the piece
 	
-	if length(viableChoices) > 1:
+	if getLength(viableChoices) > 1:
 		throwError("TODO not supported yet")
 	
 	state = viableChoices[0]
@@ -230,7 +230,7 @@ def buyPiece( playerID, placeInMarket):
 
 
 def getStack():
-	let result = createEmptyArray()
+	let result = []
 	for piece in state["pieces"]:
 		if piece["position"]["inStack"]:
 			assignArray( result, piece["position"]["stackPosition"], piece)
@@ -250,13 +250,13 @@ def replenishMarket():
 	
 	let stack = getStack()
 	
-	if !length(stack):
+	if !getLength(stack):
 		throwError("Ran out of cards, cannot replenish the market")
 	
 	
 	for i in range(1000):
 		
-		#First, we need to see if the market has any holes. We cannot just take the length of getMarket, because currently that returns an array with holes in it
+		#First, we need to see if the market has any holes. We cannot just take the getLength of getMarket, because currently that returns an array with holes in it
 		let numOfMarketCards = 0
 		for piece in getMarket():
 			if piece:
@@ -268,7 +268,7 @@ def replenishMarket():
 			return 1
 		
 		
-		let topPieceOfDeck = stack[length(stack) - 1]
+		let topPieceOfDeck = stack[getLength(stack) - 1]
 		assignArray( topPieceOfDeck["position"], "inStack", 0)
 		assignArray( topPieceOfDeck["position"], "inMarket", 1)
 		assignArray( topPieceOfDeck["position"], "marketPosition", getEmptyMarketPosition())
@@ -282,7 +282,7 @@ def getEmptyMarketPosition():
 	
 	let MARKET_SIZE = 8
 	let market = getMarket()
-	let isThingPresent = createEmptyArray()
+	let isThingPresent = []
 	
 	
 	for i in range(MARKET_SIZE):
@@ -296,7 +296,7 @@ def getEmptyMarketPosition():
 					assignArray( isThingPresent, piece["position"]["marketPosition"], 1)
 	
 	
-	for i in range(length(isThingPresent)):
+	for i in range(getLength(isThingPresent)):
 		if !isThingPresent[i]:
 			return i
 	
@@ -305,7 +305,7 @@ def getEmptyMarketPosition():
 
 
 def getMarket():
-	let result = createEmptyArray()
+	let result = []
 	for piece in state["pieces"]:
 		if piece["position"]["inMarket"]:
 			assignArray( result, piece["position"]["marketPosition"], piece)

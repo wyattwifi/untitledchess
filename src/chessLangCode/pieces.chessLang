@@ -72,7 +72,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 		
 		# TODO do this better
 		if i == firstAmount - 1 & secondAmount == 0: #if it is the last square
-			if length(getPiecesAtLoc(newLocation)):
+			if getLength(getPiecesAtLoc(newLocation)):
 				done = 1
 			captureAllPiecesAtLoc(newLocation)
 		
@@ -91,7 +91,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 		
 		# TODO do this better
 		if unused == secondAmount - 1: #if it is the last square
-			if length(getPiecesAtLoc(newLocation)):
+			if getLength(getPiecesAtLoc(newLocation)):
 				done = 1
 			captureAllPiecesAtLoc(newLocation)
 		
@@ -116,7 +116,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 			
 			# TODO do this better
 			if i == firstAmount - 1 & secondAmount == 0: #if it is the last square
-				if length(getPiecesAtLoc(newLocation)):
+				if getLength(getPiecesAtLoc(newLocation)):
 					done = 1
 				captureAllPiecesAtLoc(newLocation)
 			
@@ -135,7 +135,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 			
 			# TODO do this better
 			if unused == secondAmount - 1: #if it is the last square
-				if length(getPiecesAtLoc(newLocation)):
+				if getLength(getPiecesAtLoc(newLocation)):
 					done = 1
 				captureAllPiecesAtLoc(newLocation)
 			

@@ -100,7 +100,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 					
 					
 				
-	for abc in range(1000):
+	while True:
 		
 		if getUserChoice( userID, "Continue moving?", ["Continue","or not"]) == 0 | done:
 			return 0

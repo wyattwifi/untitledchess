@@ -40,7 +40,7 @@ def main():
 	
 	uiUpdateState()
 	
-	while 1:
+	while True:
 		
 		
 		if !state["pieces"][WHITE_KING_ID]["position"]["onBoard"]:

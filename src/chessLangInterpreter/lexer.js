@@ -258,6 +258,8 @@ function lexerCore( stringIn){
 		{name:"RETURN",regex:/^return(?=([^a-z01-9]|$))/},
 		{name:"ELSE",regex:/^else(?=([^a-z01-9]|$))/},
 		{name:"IN",regex:/^in(?=([^a-z01-9]|$))/},
+		{name:"BOOLEAN_FALSE",regex:/^False(?=([^a-z01-9]|$))/},
+		{name:"BOOLEAN_TRUE",regex:/^True(?=([^a-z01-9]|$))/},
 		{name:"PLUS",regex:/^\+/},
 		{name:"MINUS",regex:/^-/},
 		{name:"ASTERISK",regex:/^\*/},

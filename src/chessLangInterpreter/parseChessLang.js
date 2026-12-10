@@ -235,6 +235,15 @@ export function parse(tokenList){
 			case "IDENTIFIER":{
 				left = {op:"variable", contents:currentToken.contents}
 				break}
+			
+			//NOTE the boolean values are just replaced with a number, this could have some problems later on but seems good enough for now
+			case "BOOLEAN_FALSE":{
+				left = {op:"number", contents:0}
+				break}
+			case "BOOLEAN_TRUE":{
+				left = {op:"number", contents:1}
+				break}
+			
 			case "NUMBER":{
 				left = {op:"number", contents:Number(currentToken.contents)}
 				break}

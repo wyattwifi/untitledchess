@@ -6,7 +6,7 @@
 
 def buyPhase( playerID):
 	
-	for i in range(1000):
+	while True:
 		
 		let options = getMarket()
 		assignArray( options, getLength(options), "Done")
@@ -101,7 +101,7 @@ def replenishMarket():
 		throwError("Ran out of cards, cannot replenish the market")
 	
 	
-	for i in range(1000):
+	while True:
 		
 		#First, we need to see if the market has any holes. We cannot just take the getLength of getMarket, because currently that returns an array with holes in it
 		let numOfMarketCards = 0

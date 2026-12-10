@@ -3,6 +3,7 @@ export const rawPieceData = [
 	name: "White King",
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
+	simpleRule:"ACTION: Move 1 space vertically, horizontally, or diagonally. EFFECT: You have not lost. (By implication, your default state is having lost, this says otherwise. If this piece is no longer on the board, you don't have its effect.)",
 	action: `
 let choice = getUserChoice( userID, "Pick a move type",["Move orthogonally","Move diagonally"])
 if choice:
@@ -16,6 +17,7 @@ if !choice:
 	name: "Black King",
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
+	simpleRule:"ACTION: Move 1 space vertically, horizontally, or diagonally. EFFECT: You have not lost.",
 	action: `
 let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 if choice:

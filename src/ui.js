@@ -1,5 +1,5 @@
 
-
+import {rawPieceData} from "./piece-data.js"
 
 const theCanvas = document.createElement("canvas")
 
@@ -8,14 +8,55 @@ const BOARD_SIZE_IN_SQUARES = 8
 const SQUARE_SIZE = 80
 
 
-const MARKET_LOCATION = {x:BOARD_SIZE_IN_SQUARES * SQUARE_SIZE, y:0, width: 200, height: 800}
+let MARKET_LOCATION = {x:BOARD_SIZE_IN_SQUARES * SQUARE_SIZE, y:0, width: 200, height: 800}
 
 theCanvas.width = SQUARE_SIZE * BOARD_SIZE_IN_SQUARES + margins.left + margins.right + MARKET_LOCATION.width
 theCanvas.height = SQUARE_SIZE * BOARD_SIZE_IN_SQUARES + margins.top + margins.bottom
 
+
+
+
+function handleResize(){
+	
+	
+	let isPortrait = window.innerHeight > window.innerWidth
+	
+	if( isPortrait){
+		// have the market to the right of the board
+		MARKET_LOCATION = {x:0, y:BOARD_SIZE_IN_SQUARES * SQUARE_SIZE, width: 800, height: 800}
+		theCanvas.width = SQUARE_SIZE * BOARD_SIZE_IN_SQUARES + margins.left + margins.right
+		theCanvas.height = SQUARE_SIZE * BOARD_SIZE_IN_SQUARES + margins.top + margins.bottom + MARKET_LOCATION.height
+	} else {
+		// it is landscape, so have the market on the bottom of the board
+		MARKET_LOCATION = {x:BOARD_SIZE_IN_SQUARES * SQUARE_SIZE, y:0, width: 200, height: 800}
+		theCanvas.width = SQUARE_SIZE * BOARD_SIZE_IN_SQUARES + margins.left + margins.right + MARKET_LOCATION.width
+		theCanvas.height = SQUARE_SIZE * BOARD_SIZE_IN_SQUARES + margins.top + margins.bottom
+	}
+	
+	draw()
+}
+window.addEventListener("resize", handleResize)
+
 let drawing = theCanvas.getContext("2d")
 window.addEventListener("load",()=>{
 	document.body.appendChild( theCanvas)
+	let instructionText = `<h2>Chess Game Rules</h2>
+	<p>This game is a variant of chess. Unless specified otherwise, the rules are the same as normal chess, but there are some big differences. On his/her turn, each player gets $1. After moving a piece, each player can buy as many pieces as they want from the market (if they have enough money). They place these new pieces where they want in the 2 rows closest to your side of the chess board. When you are done buying pieces, click "Done". This game has many different types of chess pieces that you can buy in the market; their descriptions are given below. An ACTION is what happens when you move a piece; an EFFECT is what happens the entire time that that piece is on the board. As of now, there are no check/checkmate rules. Instead, the game ends when a piece is captured. Have fun!</p>
+	`
+	
+	for( let piece of rawPieceData){
+		instructionText +=`
+		<h3>${piece.name}</h3>
+		<p>Cost: ${piece.costUIString}</p>
+		<p>Description: ${piece.simpleRule}</p>
+		
+		`
+	}
+	
+	
+	let instructionParagraph = document.createElement("div")
+	instructionParagraph.innerHTML = instructionText
+	document.body.appendChild(instructionParagraph)
 })
 
 
@@ -73,13 +114,6 @@ export async function uiGetUserChoice( userID, title, explanationOfOptions){
 		return await waitForInput()
 	}
 	throw "error UI does not support this yet"
-	/*
-	let result = Number(prompt("Player " + userID +": " + title +" Make a choice 0 (inclusive) to " + numOfOptions + "(exclusive):"))
-	while( !(result >= 0 && result < numOfOptions) ){
-		result = Number(prompt("Try again to follow the instructions. Player " + userID +": Make a choice 0 (inclusive) to " + numOfOptions + "(exclusive):"))
-	}
-	return result*/
-	
 }
 
 
@@ -101,9 +135,16 @@ let lastGottenState
 //TODO update this to the new format
 export function uiUpdateState( state){
 	lastGottenState = state
-	
-	
-	// console.log(JSON.stringify(state))
+	draw()
+}
+
+
+
+handleResize()
+
+function draw(){
+	if (!lastGottenState){ return}
+	let state = lastGottenState
 	
 	// the state object is not the most easily useable format for the sake of being very flexible
 	// so, now, go through and generate the 8x8 grid we are used to from the state object
@@ -132,7 +173,6 @@ export function uiUpdateState( state){
 		}
 	}
 	
-	// console.log(grid)
 	// clear the canvas with the classic checkerboard pattern
 	for( let i = 0; i < 8; i++){
 		for( let j = 0; j < 8; j++){

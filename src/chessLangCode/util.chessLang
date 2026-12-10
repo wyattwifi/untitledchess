@@ -1,5 +1,15 @@
 
 
+def getAllLocs():
+	let result = []
+	for i in range(8):
+		for j in range(8):
+			let loc = []
+			assignArray( loc, "x", i)
+			assignArray( loc, "y", j)
+			assignArray( result, i + j * 8, loc)
+	return result
+
 
 def canPieceLandOnSpace( piece, loc):
 	
@@ -282,3 +292,37 @@ def getPiecesAtLoc( loc):
 	return result
 
 
+
+
+def getMoneyPlayerHas( playerID):
+	let result = 0
+	for coin in state["coinLocations"]:
+		if coin == playerID:
+			result = result + 1
+	return result
+
+
+def givePlayerMoney( playerID, amount):
+	for i in range(amount):
+		assignArray( state["coinLocations"], getLength(state["coinLocations"]), playerID)
+
+def havePlayerPay( playerID, amount):
+	
+	
+	let result = 0
+	let i = 0
+	for coin in state["coinLocations"]:
+		
+		if amount > 0:
+			if coin == playerID:
+				amount = amount - 1
+				assignArray( state["coinLocations"], i, "bank") #TODO remove it from the array
+		i = i + 1
+	
+	
+	if amount > 0:
+		throwError("Tried to move off of the board")
+
+
+def isLocOccupied( loc):
+	return getLength(getPiecesAtLoc( loc)) == 0

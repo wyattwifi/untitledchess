@@ -7,6 +7,7 @@ import {rawPieceData} from "./piece-data.js"
 
 // some program written in chessLang
 import sampleChesslangCode from "./chessLangCode/main.chessLang?raw"
+import marketChesslangCode from "./chessLangCode/market.chessLang?raw"
 import piecesChesslangCode from "./chessLangCode/pieces.chessLang?raw"
 import utilChesslangCode from "./chessLangCode/util.chessLang?raw"
 
@@ -51,7 +52,7 @@ export function getStringOfAllChesslangCodeCombined(){
 		}
 	}
 
-	let totalChessCodeString = sampleChesslangCode + "\n" + actionFunctionsString + "\n" + purchaseCostFunctionStrings + "\n" + piecesChesslangCode + "\n" + utilChesslangCode + "\n" + effectCodeString
+	let totalChessCodeString = sampleChesslangCode + "\n" + marketChesslangCode + "\n" + actionFunctionsString + "\n" + purchaseCostFunctionStrings + "\n" + piecesChesslangCode + "\n" + utilChesslangCode + "\n" + effectCodeString
 	
 	
 	return totalChessCodeString

@@ -262,4 +262,52 @@ for i in range(2):
 `,
 	effects: [],
 },
+{
+	name: "Aardvark",
+	purchaseCostFunction: `havePlayerPay( playerID, 2 + getNumOfPiecesPlayerHas(playerID))`,
+	costUIString:"$2 + $1 for each piece you have",
+	simpleRule:"ACTION: Move any number of spaces vertically, horizontally, or diagonally.",
+	action: `
+let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
+if choice:
+	doRiderMove( userID, myPieceID, 1, 0)
+if !choice:
+	doRiderMove( userID, myPieceID, 1, 1)
+`,
+	effects: [],
+},
+{
+	name: "Catachresis",
+	purchaseCostFunction: `havePlayerPay( playerID, 1)`,
+	costUIString:"$1",
+	simpleRule:"ACTION: Move 2 spaces perpendicularly or diagonally.",
+	action: `
+let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
+if choice:
+	doLeaperMove( userID, myPieceID, 2, 0)
+if !choice:
+	doLeaperMove( userID, myPieceID, 2, 2)
+`,
+	effects: [],
+},
+{
+	name: "Really Stinky Socks",
+	purchaseCostFunction: `havePlayerPay( playerID, 4)`,
+	costUIString:"$4",
+	simpleRule:"ACTION: Capture all aopponent pieces 2 or less squares away.",
+	action: `
+let adjacentLocations = getAllAdjacentLocs( state["pieces"][myPieceID]["position"])
+let attackedLocations = [ state["pieces"][myPieceID]["position"] ]
+for firsthandLoc in adjacentLocations:
+	assignArray( attackedLocations, getLength(attackedLocations), firsthandLoc)
+	for secondhandLoc in getAllAdjacentLocs( firsthandLoc):
+		assignArray( attackedLocations, getLength(attackedLocations), secondhandLoc)
+
+for loc in attackedLocations:
+	for piece in getPiecesAtLoc(loc):
+		if arePiecesOpposing( state["pieces"][piece], state["pieces"][myPieceID]):
+			capturePiece( piece)
+`,
+	effects: [],
+},
 ]

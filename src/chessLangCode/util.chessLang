@@ -1,5 +1,17 @@
 
 
+
+
+
+
+
+def getNumOfPiecesPlayerHas(playerID):
+	return getLength(getAllPiecesOnBoardOfCertainColorIDs(playerID))
+		
+
+
+
+
 def getAllLocs():
 	let result = []
 	for i in range(8):
@@ -180,7 +192,11 @@ def getLocOneSpaceInDirectionErrorless( startingLoc, direction):
 def getForwardDirection( piece):
 	#this returns the direction that is forward for a piece. This varies piece-to-piece because the different colors head in opposite directions
 
-
+def arePiecesOpposing( pieceA, pieceB):
+	if pieceA["position"]["color"] == pieceB["position"]["color"]:
+		return False
+	
+	return True
 
 
 # WARNING for some unknown reason, using the name "filter" insetad of "filterA" makes it fail with an error

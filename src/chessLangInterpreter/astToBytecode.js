@@ -117,6 +117,14 @@ function astToBytecodeForArrayOfStatements( statements){
 				
 				break
 			}
+			case "standaloneExpression":{
+				
+				let expressionLowered = getBytecodeOfExpression( statement.expression)
+				
+				resultCode.push(...expressionLowered.bytecodeInstructions)
+				
+				break
+			}
 			default:
 				throw new InternalCompilerError("An unknown statement type was given to the astToBytecode stuff. The type is: " + statement.type +"The whole statement was " + JSON.stringify(statement))
 		

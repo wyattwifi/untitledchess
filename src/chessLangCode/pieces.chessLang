@@ -6,14 +6,14 @@
 
 
 
-def doLeaperMove( userID, theMovingPieceId, firstAmount, secondAmount):
+def doLeaperMove( userID, theMovingPiece, firstAmount, secondAmount):
 
 	let firstDirection = getUserChoiceOfArray( userID, getAllOrthogonalDirections(), [0,1,2,3], "Pick a direction")
 	let secondDirection = getUserChoiceOfArray( userID, getDirectionsPerpendicularToDirection( firstDirection),[0,1], "Pick a secondary direction")
 	# walk along the path, making sure that each space is either empty, itself (because when it moves in it will also move out), or (on the last space only) a capturable enemy piece
 
 	for i in range(firstAmount):
-		let location = getPieceLocation( theMovingPieceId)
+		let location = getPieceLocation( theMovingPiece)
 		let newLocation = getLocOneSpaceInDirection( location, firstDirection)
 		
 		# if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself, or what if this is the last space in the path
@@ -25,10 +25,10 @@ def doLeaperMove( userID, theMovingPieceId, firstAmount, secondAmount):
 		if i == firstAmount - 1 & secondAmount == 0: #if it is the last square
 			captureAllPiecesAtLoc(newLocation)
 		
-		movePiece( theMovingPieceId, newLocation)
+		movePiece( theMovingPiece, newLocation)
 			
 	for unused in range(secondAmount):
-		let location = getPieceLocation( theMovingPieceId)
+		let location = getPieceLocation( theMovingPiece)
 		let newLocation = getLocOneSpaceInDirection( location, secondDirection)
 # 		
 # 		if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself
@@ -43,7 +43,7 @@ def doLeaperMove( userID, theMovingPieceId, firstAmount, secondAmount):
 			captureAllPiecesAtLoc(newLocation)
 		
 		
-		movePiece( theMovingPieceId, newLocation)
+		movePiece( theMovingPiece, newLocation)
 					
 					
 				
@@ -53,7 +53,7 @@ def doLeaperMove( userID, theMovingPieceId, firstAmount, secondAmount):
 
 
 
-def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
+def doRiderMove( userID, theMovingPiece, firstAmount, secondAmount):
 
 	let firstDirection = getUserChoiceOfArray( userID, getAllOrthogonalDirections(),[0,1,2,3], "Pick a direction")
 	let secondDirection = getUserChoiceOfArray( userID, getDirectionsPerpendicularToDirection( firstDirection),[0,1], "Pick a secondary direction")
@@ -62,7 +62,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 	let done = 0 # this gets set to true/1 when a piece has been captured and it cant move any further
 	
 	for i in range(firstAmount):
-		let location = getPieceLocation( theMovingPieceId)
+		let location = getPieceLocation( theMovingPiece)
 		let newLocation = getLocOneSpaceInDirection( location, firstDirection)
 		
 		# if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself, or what if this is the last space in the path
@@ -76,10 +76,10 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 				done = 1
 			captureAllPiecesAtLoc(newLocation)
 		
-		movePiece( theMovingPieceId, newLocation)
+		movePiece( theMovingPiece, newLocation)
 			
 	for unused in range(secondAmount):
-		let location = getPieceLocation( theMovingPieceId)
+		let location = getPieceLocation( theMovingPiece)
 		let newLocation = getLocOneSpaceInDirection( location, secondDirection)
 # 		
 # 		if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself
@@ -96,7 +96,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 			captureAllPiecesAtLoc(newLocation)
 		
 		
-		movePiece( theMovingPieceId, newLocation)
+		movePiece( theMovingPiece, newLocation)
 					
 					
 				
@@ -106,7 +106,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 			return 0
 		
 		for i in range(firstAmount):
-			let location = getPieceLocation( theMovingPieceId)
+			let location = getPieceLocation( theMovingPiece)
 			let newLocation = getLocOneSpaceInDirection( location, firstDirection)
 			
 			# if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself, or what if this is the last space in the path
@@ -120,10 +120,10 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 					done = 1
 				captureAllPiecesAtLoc(newLocation)
 			
-			movePiece( theMovingPieceId, newLocation)
+			movePiece( theMovingPiece, newLocation)
 				
 		for unused in range(secondAmount):
-			let location = getPieceLocation( theMovingPieceId)
+			let location = getPieceLocation( theMovingPiece)
 			let newLocation = getLocOneSpaceInDirection( location, secondDirection)
 	# 		
 	# 		if !isLocationEmpty( newLocation):#TODO what if it is being blocked by itself
@@ -140,7 +140,7 @@ def doRiderMove( userID, theMovingPieceId, firstAmount, secondAmount):
 				captureAllPiecesAtLoc(newLocation)
 			
 			
-			movePiece( theMovingPieceId, newLocation)
+			movePiece( theMovingPiece, newLocation)
 						
 						
 					

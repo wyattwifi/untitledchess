@@ -32,8 +32,8 @@ def canPieceLandOnSpace( piece, loc):
 	
 	for attackedPiece in piecesAtLoc:
 		if !canPieceCapturePiece( piece, attackedPiece):
-			return 0
-	return 1
+			return False
+	return True
 
 
 def canPieceLandOnSpaceWithoutCapturing( piece, loc):
@@ -44,34 +44,34 @@ def canPieceLandOnSpaceWithoutCapturing( piece, loc):
 	let piecesAtLoc = getPiecesAtLoc(loc)
 	
 	if getLength( piecesAtLoc) > 0:
-		return 0
-	return 1
+		return False
+	return True
 
 
 def canPieceCapturePiece( attackingPiece, defendingPiece):
 	
 	#friends cannot attack each other
 	if attackingPiece["position"]["color"] == defendingPiece["position"]["color"]:
-		return 0
+		return False
 	
-	return 1
+	return True
 
 
 
 #This ignores capturing etc but does handle staying on the board
-def movePieceInDirection( theMovingPieceId, direction):
+def movePieceInDirection( theMovingPiece, direction):
 	
-	movePiece( theMovingPieceId, getLocOneSpaceInDirection( getPieceLocation(theMovingPieceId), direction))
+	movePiece( theMovingPiece, getLocOneSpaceInDirection( getPieceLocation(theMovingPiece), direction))
 
 
-def movePiece( theMovingPieceId, newLocation):
+def movePiece( theMovingPiece, newLocation):
 	
 	#TODO do this better
 	
 	
 	# the old position still has the correct onBoard and color properties, so we need to not overwrite those
-	assignArray(state["pieces"][theMovingPieceId]["position"], "x", newLocation["x"])
-	assignArray(state["pieces"][theMovingPieceId]["position"], "y", newLocation["y"])
+	assignArray( theMovingPiece["position"], "x", newLocation["x"])
+	assignArray( theMovingPiece["position"], "y", newLocation["y"])
 	
 	
 	
@@ -79,14 +79,14 @@ def movePiece( theMovingPieceId, newLocation):
 
 def captureAllPiecesAtLoc( loc):
 	
-	let piecesIDsToCapture = getPiecesAtLoc( loc)
+	let piecesToCapture = getPiecesAtLoc( loc)
 	
-	for pieceID in piecesIDsToCapture:
-		capturePiece(pieceID)
+	for piece in piecesToCapture:
+		capturePiece(piece)
 
 
-def capturePiece( pieceID):
-	assignArray(state["pieces"][pieceID]["position"], "onBoard", 0)
+def capturePiece( piece):
+	assignArray( piece["position"], "onBoard", 0)
 
 
 
@@ -107,7 +107,7 @@ def moveWithoutCapturing( piece, direction):
 	if !canPieceLandOnSpaceWithoutCapturing( piece, newLoc):
 		throwError("Tried to move off of the board")
 	
-	movePiece(piece["id"], newLoc)
+	movePiece( piece, newLoc)
 
 
 
@@ -231,32 +231,25 @@ def assertLocIsOnBoard(loc):
 		throwError("Tried to move off of the board")
 
 
-def getAllPiecesOnBoardIDs():
+def getAllPiecesOnBoard():
 	let result = []
-	let i = 0
-	let j = 0
 	for piece in state["pieces"]:
 		if piece["position"]["onBoard"]:
-			assignArray( result, i, j)
-			i = i + 1
-		j = j + 1
+			assignArray( result, getLength(result), piece)
 	return result
 
 
-def getAllPiecesOnBoardOfCertainColorIDs( userID):
+def getAllPiecesOnBoardOfCertainColor( userID):
 	let result = []
-	let i = 0
-	let j = 0
 	for piece in state["pieces"]:
-		if piece["position"]["onBoard"] & piece["position"]["color"] == userID:
-			assignArray( result, i, j)
-			i = i + 1
-		j = j + 1
+		if piece["position"]["onBoard"]:
+			if  piece["position"]["color"] == userID:
+				assignArray( result, getLength(result), piece)
 	return result
 
 
-def getPieceColor( pieceID):
-	return state["pieces"][pieceID]["position"]["color"]
+def getPieceColor( piece):
+	return piece["position"]["color"]
 
 
 def getAllDirections():
@@ -290,21 +283,17 @@ def getDirectionsPerpendicularToDirection( directionIn):
 
 
 
-def getPieceLocation( pieceID):
-	return state["pieces"][pieceID]["position"]
+def getPieceLocation( piece):
+	return piece["position"]
 
 
 #WARNING this returns piece IDs, not pieces
 def getPiecesAtLoc( loc):
 	let result = []
-	let i = 0
-	let j = 0
 	for piece in state["pieces"]:
 		if piece["position"]["onBoard"]:
 			if piece["position"]["x"] == loc["x"] & piece["position"]["y"] == loc["y"]:
-				assignArray( result, i, j)
-				i = i + 1
-		j = j + 1
+				assignArray( result, getLength(result), piece)
 	return result
 
 

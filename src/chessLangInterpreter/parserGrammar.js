@@ -116,7 +116,8 @@ export let grammar = {
 		],
 		polish: rawParse => {
 			if( rawParse[0].name == "standaloneFuncall"){
-				return {type:"assignment", lVal:{op:"variable",contents:"bitBucket"}, rVal: polishParse(rawParse[0].contents[0])}//TODO make this more intuitive
+				// return {type:"assignment", lVal:{op:"variable",contents:"bitBucket"}, rVal: polishParse(rawParse[0].contents[0])}//TODO make this more intuitive
+				return {type:"standaloneExpression", expression:polishParse(rawParse[0].contents[0])}
 			}
 			return polishParse(rawParse[0])
 		}

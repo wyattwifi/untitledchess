@@ -56,7 +56,6 @@ def main():
 		
 		
 		let choice = getUserChoice( WHITE_ID, "Pick an action", viableChoices)
-		
 		state = viableChoices[choice]
 		
 		uiUpdateState()
@@ -99,19 +98,22 @@ def main():
 #TODO hinting to the UI where each move starts and ends could be done better
 def doPlayerTurn(playerID):
 	
-	let idOfPieceToMove = getUserChoiceOfArray( playerID, getAllPiecesOnBoardOfCertainColorIDs(playerID), range(getLength(getAllPiecesOnBoardOfCertainColorIDs(playerID))), "Pick a piece to move" )
+	let pieceToMove = getUserChoiceOfArray( playerID, getAllPiecesOnBoardOfCertainColor(playerID), range(getLength(getAllPiecesOnBoardOfCertainColor(playerID))), "Pick a piece to move" )
 	
+	# print(pieceToMove)
 	
 	# UI hint stuff
-	let loc = getPieceLocation( idOfPieceToMove)
+	let loc = getPieceLocation( pieceToMove)
 	assignArray(state, "startLoc", createLoc(loc["x"],loc["y"])) #While not strictly required, this is really helpful for the UI
 	
-	state["pieces"][idOfPieceToMove]["actionFunction"]( playerID, idOfPieceToMove)
+	pieceToMove["actionFunction"]( playerID, pieceToMove)
 	
+	# print(state)
 	
 	
 	# UI hint stuff
-	loc = getPieceLocation( idOfPieceToMove)
+	loc = getPieceLocation( pieceToMove)
+	print(loc)
 	assignArray(state, "endLoc", createLoc(loc["x"],loc["y"])) #While not strictly required, this is really helpful for the UI
 	
 	# uiUpdateState(1) #This would do nothing since this is in a sim

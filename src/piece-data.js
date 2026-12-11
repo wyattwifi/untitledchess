@@ -7,9 +7,9 @@ export const rawPieceData = [
 	action: `
 let choice = getUserChoice( userID, "Pick a move type",["Move orthogonally","Move diagonally"])
 if choice:
-	doLeaperMove( userID, myPieceID, 1, 0)
+	doLeaperMove( userID, thisPiece, 1, 0)
 if !choice:
-	doLeaperMove( userID, myPieceID, 1, 1)
+	doLeaperMove( userID, thisPiece, 1, 1)
 	`,
 	effects: [],
 },
@@ -21,9 +21,9 @@ if !choice:
 	action: `
 let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 if choice:
-	doLeaperMove( userID, myPieceID, 1, 0)
+	doLeaperMove( userID, thisPiece, 1, 0)
 if !choice:
-	doLeaperMove( userID, myPieceID, 1, 1)
+	doLeaperMove( userID, thisPiece, 1, 1)
 `,
 	effects: [],
 },
@@ -32,7 +32,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 1 space vertically or horizontally.",
-	action: `doLeaperMove( userID, myPieceID, 1, 0)`,
+	action: `doLeaperMove( userID, thisPiece, 1, 0)`,
 	effects: [],
 },
 {
@@ -40,7 +40,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 2 spaces vertically or horizontally, jumping over pieces.",
-	action: `doLeaperMove( userID, myPieceID, 2, 0)`,
+	action: `doLeaperMove( userID, thisPiece, 2, 0)`,
 	effects: [],
 },
 {
@@ -48,7 +48,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 3 spaces vertically or horizontally, jumping over pieces.",
-	action: `doLeaperMove( userID, myPieceID, 3, 0)`,
+	action: `doLeaperMove( userID, thisPiece, 3, 0)`,
 	effects: [],
 },
 {
@@ -56,7 +56,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 4 spaces vertically or horizontally, jumping over pieces.",
-	action: `doLeaperMove( userID, myPieceID, 4, 0)`,
+	action: `doLeaperMove( userID, thisPiece, 4, 0)`,
 	effects: [],
 },
 {
@@ -64,7 +64,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 5 spaces vertically or horizontally, jumping over pieces.",
-	action: `doLeaperMove( userID, myPieceID, 5, 0)`,
+	action: `doLeaperMove( userID, thisPiece, 5, 0)`,
 	effects: [],
 },
 {
@@ -72,7 +72,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 6 spaces vertically or horizontally, jumping over pieces.",
-	action: `doLeaperMove( userID, myPieceID, 6, 0)`,
+	action: `doLeaperMove( userID, thisPiece, 6, 0)`,
 	effects: [],
 },
 {
@@ -80,7 +80,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 7 spaces vertically or horizontally, jumping over pieces.",
-	action: `doLeaperMove( userID, myPieceID, 7, 0)`,
+	action: `doLeaperMove( userID, thisPiece, 7, 0)`,
 	effects: [],
 },
 {
@@ -88,7 +88,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 2 spaces vertically or horizontally and then 1 space in a direction perpendicular to that.",
-	action: `doLeaperMove( userID, myPieceID, 2, 1)`,
+	action: `doLeaperMove( userID, thisPiece, 2, 1)`,
 	effects: [],
 },
 {
@@ -96,7 +96,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move 6 spaces vertically or horizontally and then 1 space in a direction perpendicular to that.",
-	action: `doLeaperMove( userID, myPieceID, 6, 1)`,
+	action: `doLeaperMove( userID, thisPiece, 6, 1)`,
 	effects: [],
 },
 {
@@ -107,9 +107,9 @@ if !choice:
 	action: `
 let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 if choice:
-	doRiderMove( userID, myPieceID, 1, 0)
+	doRiderMove( userID, thisPiece, 1, 0)
 if !choice:
-	doRiderMove( userID, myPieceID, 1, 1)
+	doRiderMove( userID, thisPiece, 1, 1)
 `,
 	effects: [],
 },
@@ -118,7 +118,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 5)`,
 	costUIString:"$5",
 	simpleRule:"ACTION: Move any number of spaces vertically or horizontally.",
-	action: `doRiderMove( userID, myPieceID, 1, 0)`,
+	action: `doRiderMove( userID, thisPiece, 1, 0)`,
 	effects: [],
 },
 {
@@ -126,7 +126,7 @@ if !choice:
 	purchaseCostFunction: `havePlayerPay( playerID, 3)`,
 	costUIString:"$3",
 	simpleRule:"ACTION: Move any number of spaces diagonally.",
-	action: `doRiderMove( userID, myPieceID, 1, 1)`,
+	action: `doRiderMove( userID, thisPiece, 1, 1)`,
 	effects: [],
 },
 {
@@ -137,14 +137,14 @@ if !choice:
 	action: `
 let choice = getUserChoice( userID, "Pick a move type", ["Move Knightly","Move Queenly"])
 if choice:
-	doLeaperMove( userID, myPieceID, 2, 1)
+	doLeaperMove( userID, thisPiece, 2, 1)
 if !choice:
 	let choice2 = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 	if choice2:
-		doRiderMove( userID, myPieceID, 1, 0)
+		doRiderMove( userID, thisPiece, 1, 0)
 	if !choice2:
-		doRiderMove( userID, myPieceID, 1, 1)
-for loc in getAllAdjacentLocs(getPieceLocation(myPieceID)):
+		doRiderMove( userID, thisPiece, 1, 1)
+for loc in getAllAdjacentLocs(getPieceLocation(thisPiece)):
 	#print(loc)
 	captureAllPiecesAtLoc( loc)
 `,
@@ -172,7 +172,7 @@ for unused in range(100):
 	if !done:
 		done = getUserChoice( userID, "Continue moving?", ["Continue","or not"]) == 1
 	if !done: # We need to have a 2nd condition here (even though it is exacly the same as the last condition) because the player could stop moving without moving at all yet, and done would have just been set. We need to do this because 0 is an even number
-		movePieceInDirection( myPieceID, verticalDirection)
+		movePieceInDirection( thisPiece, verticalDirection)
 		i = i + 1
 
 
@@ -183,7 +183,7 @@ if mod( i, 2):
 
 
 let horizontalDirection = getUserChoiceOfArray( userID, [ 1, 3], ["East","West"], "Pick move left or right")
-movePieceInDirection( myPieceID, horizontalDirection)
+movePieceInDirection( thisPiece, horizontalDirection)
 
 
 `,
@@ -195,7 +195,7 @@ movePieceInDirection( myPieceID, horizontalDirection)
 	costUIString:"$2",
 	simpleRule:"ACTION: Move (without capturing) one space in any direction. EFFECT: When this pieces is captured, gain $2.",
 	action: `
-moveWithoutCapturing( state["pieces"][myPieceID], getUserChoiceOfArray( userID, getAllDirections(), getAllDirections(), "Pick a move direction"))
+moveWithoutCapturing( thisPiece, getUserChoiceOfArray( userID, getAllDirections(), getAllDirections(), "Pick a move direction"))
 `,
 effects: [
 	{
@@ -225,7 +225,7 @@ def capturePieceBrickVariant( pieceID):
 	simpleRule:"ACTION: Jump over two spaces and then move one diagonally in the direction its heading. Gain $1.",
 	action: `
 #TODO for now I am simplifying it to just have it move as a leaper. The real version should end up in the same spot, but the last move should be along the diagonal and not visit the space in between
-doLeaperMove( userID, myPieceID, 3, 1)
+doLeaperMove( userID, thisPiece, 3, 1)
 givePlayerMoney( userID, 1)`,
 	effects: [],
 },
@@ -237,9 +237,9 @@ givePlayerMoney( userID, 1)`,
 	action: `
 let choice = getUserChoice( userID, "Pick a move type", ["Move 1","Move 2"])
 if choice:
-	doLeaperMove( userID, myPieceID, 1, 0)
+	doLeaperMove( userID, thisPiece, 1, 0)
 if !choice:
-	doLeaperMove( userID, myPieceID, 2, 0)
+	doLeaperMove( userID, thisPiece, 2, 0)
 `,
 			effects: [],
 },
@@ -250,7 +250,7 @@ if !choice:
 	simpleRule:"ACTION: Repeat 2 times: Move and capture like a piece next to this.",
 	action: `
 for i in range(2):
-	let thisPieceLoc = state["pieces"][myPieceID]["position"]
+	let thisPieceLoc = thisPiece["position"]
 	
 	#first, we need to make sure that there is a piece to copy. If not, Phone cannot move
 	if length(getAllAdjacentPieces(thisPieceLoc)) == 0:
@@ -258,7 +258,7 @@ for i in range(2):
 	
 	let pieceToCopy = getUserChoiceOfArray( userID, getAllAdjacentPieces(thisPieceLoc), getAllAdjacentPieces(thisPieceLoc), "Pick a piece to copy")
 	
-	pieceToCopy["actionFunction"]( userID, myPieceID)
+	pieceToCopy["actionFunction"]( userID, thisPiece)
 `,
 	effects: [],
 },
@@ -270,9 +270,9 @@ for i in range(2):
 	action: `
 let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 if choice:
-	doRiderMove( userID, myPieceID, 1, 0)
+	doRiderMove( userID, thisPiece, 1, 0)
 if !choice:
-	doRiderMove( userID, myPieceID, 1, 1)
+	doRiderMove( userID, thisPiece, 1, 1)
 `,
 	effects: [],
 },
@@ -284,9 +284,9 @@ if !choice:
 	action: `
 let choice = getUserChoice( userID, "Pick a move type", ["Move orthogonally","Move diagonally"])
 if choice:
-	doLeaperMove( userID, myPieceID, 2, 0)
+	doLeaperMove( userID, thisPiece, 2, 0)
 if !choice:
-	doLeaperMove( userID, myPieceID, 2, 2)
+	doLeaperMove( userID, thisPiece, 2, 2)
 `,
 	effects: [],
 },
@@ -296,8 +296,8 @@ if !choice:
 	costUIString:"$4",
 	simpleRule:"ACTION: Capture all aopponent pieces 2 or less squares away.",
 	action: `
-let adjacentLocations = getAllAdjacentLocs( state["pieces"][myPieceID]["position"])
-let attackedLocations = [ state["pieces"][myPieceID]["position"] ]
+let adjacentLocations = getAllAdjacentLocs( thisPiece["position"])
+let attackedLocations = [ thisPiece["position"] ]
 for firsthandLoc in adjacentLocations:
 	assignArray( attackedLocations, getLength(attackedLocations), firsthandLoc)
 	for secondhandLoc in getAllAdjacentLocs( firsthandLoc):
@@ -305,7 +305,7 @@ for firsthandLoc in adjacentLocations:
 
 for loc in attackedLocations:
 	for piece in getPiecesAtLoc(loc):
-		if arePiecesOpposing( state["pieces"][piece], state["pieces"][myPieceID]):
+		if arePiecesOpposing( state["pieces"][piece], thisPiece):
 			capturePiece( piece)
 `,
 	effects: [],

@@ -249,8 +249,10 @@ class Universe{
 		// check to see that all parameters are defined
 		for( let param of parameterValues){
 			if( param === undefined){
-				console.log(this.stack)
-				console.log(this.bytecode)
+				console.log("Stack:", this.stack)
+				console.log("Bytecode:", this.bytecode)
+				console.log("Function called:", functionName)
+				console.log("Parameter values:", parameterValues)
 				throw "Error, param undefined"
 			}
 		}
@@ -509,6 +511,14 @@ class Universe{
 			return this.state
 		}
 		
+		// check to see that this is not an error
+		if( thisFrame.localVariables[name] === undefined){
+			console.log("Stack:", this.stack)
+			console.log("Bytecode:", this.bytecode)
+			console.log("Variable named:", name)
+			throw "Error, variable undefined"
+		}
+		
 		return thisFrame.localVariables[name]
 	}
 	
@@ -517,6 +527,16 @@ class Universe{
 		
 		if( name == "state"){ // handle the special, built-in "state" variable
 			this.state = value
+			
+			// this changes a lot of things. We need to go through all the variables that are refering to the state and switch them to refer to the new state instead
+			for( let frame of this.stack){
+				// for now, just fix the piece references TODO fix the other references, if any
+				for(let variableName in frame.localVariables){
+					if( frame.localVariables[variableName] && frame.localVariables[variableName].id !== undefined){ // Use this to test if it is a piece, TODO do better
+						frame.localVariables[variableName] = this.state.pieces[frame.localVariables[variableName].id]
+					}
+				}
+			}
 			return
 		}
 		

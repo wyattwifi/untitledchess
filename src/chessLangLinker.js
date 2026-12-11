@@ -30,7 +30,7 @@ export function getStringOfAllChesslangCodeCombined(){
 		lines = lines.map( l => "\t" + l )
 		let newString = lines.join("\n")
 		
-		actionFunctionsString = actionFunctionsString + "def doActionOfPieceWithID" + i + "( userID, thisPiece ):\n" + newString + "\n"
+		actionFunctionsString = actionFunctionsString + "def do_action_of_piece_with_id" + i + "( player_id, this_piece ):\n" + newString + "\n"
 		
 		
 		// we need to add one level of indentation to each cost string
@@ -39,7 +39,7 @@ export function getStringOfAllChesslangCodeCombined(){
 		lines = lines.map( l => "\t" + l )
 		let newCostString = lines.join("\n")
 		
-		purchaseCostFunctionStrings = purchaseCostFunctionStrings + "def doPurchaseCostOfPieceWithID" + i + "( playerID, thisPiece ):\n" + newCostString + "\n"
+		purchaseCostFunctionStrings = purchaseCostFunctionStrings + "def do_purchase_cost_of_piece_with_id" + i + "( player_id, this_piece ):\n" + newCostString + "\n"
 		
 		
 		// the effect code does not need indentation adjustment

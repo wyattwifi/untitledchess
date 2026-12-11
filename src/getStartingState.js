@@ -84,10 +84,10 @@ export function getStartingState(){
 		coinLocations:[], // there are an unlimited amount of coins
 	}
 	for( let i = 0; i < result.pieces.length; i++){
-		result.pieces[i].actionFunction = "doActionOfPieceWithID" + i
+		result.pieces[i].actionFunction = "do_action_of_piece_with_id" + i
 	}
 	for( let i = 0; i < result.pieces.length; i++){
-		result.pieces[i].doPurchaseCost = "doPurchaseCostOfPieceWithID" + i
+		result.pieces[i].doPurchaseCost = "do_purchase_cost_of_piece_with_id" + i
 	}
 	for( let i = 0; i < result.pieces.length; i++){
 		result.pieces[i].id = i

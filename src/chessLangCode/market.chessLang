@@ -4,29 +4,29 @@
 
 
 
-def buyPhase( playerID):
+def buy_phase( player_id):
 	
 	while True:
 		
-		let options = getMarket()
-		assignArray( options, getLength(options), "Done")
-		let choice = getUserChoice( playerID, "Market", options)
+		let options = get_market()
+		assign_array( options, get_length(options), "Done")
+		let choice = get_user_choice( player_id, "Market", options)
 		
-		if choice == getLength(options) - 1:
+		if choice == get_length(options) - 1:
 			return 1
 		
-		buyPiece( playerID, choice)
+		buy_piece( player_id, choice)
 
 
-def getAllLocsABoughtPieceCanGo( playerID):
+def get_all_locs_aBought_piece_can_go( player_id):
 	let result = []
-	for loc in getAllLocs():
-		if playerID == 0 & loc["y"] < 2:
-			assignArray( result, getLength(result), loc)
-		if playerID == 1 & loc["y"] > 5:
-			assignArray( result, getLength(result), loc)
+	for loc in get_all_locs():
+		if player_id == 0 & loc["y"] < 2:
+			assign_array( result, get_length(result), loc)
+		if player_id == 1 & loc["y"] > 5:
+			assign_array( result, get_length(result), loc)
 	
-	result = filterA( result, "isLocOccupied")
+	result = filter_a( result, "is_loc_occupied")
 	
 	return result
 
@@ -35,52 +35,52 @@ def getAllLocsABoughtPieceCanGo( playerID):
 
 
 
-def payCostOfBuyingPiece( playerID, piece):
-	piece["doPurchaseCost"]( playerID, piece["id"])
+def pay_cost_of_buying_piece( player_id, piece):
+	piece["doPurchaseCost"]( player_id, piece["id"])
 
-def buyPiece( playerID, placeInMarket):
+def buy_piece( player_id, place_in_market):
 	
 	
-	# let choices = simulateAllChoicesInFunction("doPlayerTurn", playerID, getMarket()[placeInMarket])
+	# let choices = simulate_all_choices_in_function("do_player_turn", player_id, get_market()[place_in_market])
 	
 	
-	let piece = getMarket()[placeInMarket]
+	let piece = get_market()[place_in_market]
 	
 	#To see if the player can pay the cost of the piece, we simulate doing the cost function. The cost function is almost always making the player pay money to the bank, but it can be any function in general
-	let resultStates = simulateAllChoicesInFunction("payCostOfBuyingPiece", playerID, piece)
+	let result_states = simulate_all_choices_in_function("pay_cost_of_buying_piece", player_id, piece)
 	
 	#There could be a user choice within the cost function, so account for that possibility
-	let viableChoices = filterA( resultStates, "isNotErr")
-	if getLength(viableChoices) == 0:
+	let viable_choices = filter_a( result_states, "is_not_err")
+	if get_length(viable_choices) == 0:
 		#There are no cases where the player can pay the cost
 		print("cant buy that, too expensive")
 		return 1 #return without actually buying the piece
 	
-	if getLength(viableChoices) > 1:
-		throwError("TODO not supported yet")
+	if get_length(viable_choices) > 1:
+		throw_error("TODO not supported yet")
 	
-	state = viableChoices[0]
+	state = viable_choices[0]
 	
-	piece = getMarket()[placeInMarket] #we need to reset it because it no longer corresponds to the actual piece because the state has been reset TODO make it so this is not needed
+	piece = get_market()[place_in_market] #we need to reset it because it no longer corresponds to the actual piece because the state has been reset TODO make it so this is not needed
 	
-	let locationToPlace = getUserChoiceOfArray( playerID, getAllLocsABoughtPieceCanGo( playerID), getAllLocsABoughtPieceCanGo( playerID), "Where to put the new piece?")
+	let location_to_place = get_user_choice_of_array( player_id, get_all_locs_aBought_piece_can_go( player_id), get_all_locs_aBought_piece_can_go( player_id), "Where to put the new piece?")
 	
 	
-	assignArray( piece["position"], "inMarket", 0)
-	assignArray( piece["position"], "onBoard", 1)
-	assignArray( piece["position"], "x", locationToPlace["x"])
-	assignArray( piece["position"], "y", locationToPlace["y"])
-	assignArray( piece["position"], "color", playerID)
+	assign_array( piece["position"], "inMarket", 0)
+	assign_array( piece["position"], "onBoard", 1)
+	assign_array( piece["position"], "x", location_to_place["x"])
+	assign_array( piece["position"], "y", location_to_place["y"])
+	assign_array( piece["position"], "color", player_id)
 	
-	replenishMarket()
-	uiUpdateState()
+	replenish_market()
+	ui_update_state()
 
 
-def getStack():
+def get_stack():
 	let result = []
 	for piece in state["pieces"]:
 		if piece["position"]["inStack"]:
-			assignArray( result, piece["position"]["stackPosition"], piece)
+			assign_array( result, piece["position"]["stackPosition"], piece)
 	return result
 
 
@@ -88,39 +88,39 @@ def getStack():
 
 
 # The high numbers are at the top of the stack. 0 is the bottom card of the stack
-def replenishMarket():
+def replenish_market():
 	
 	
 	let MARKET_SIZE = 8
 	
-	# print(getMarket(1))
+	# print(get_market(1))
 	
-	let stack = getStack()
+	let stack = get_stack()
 	
-	if !getLength(stack):
-		throwError("Ran out of cards, cannot replenish the market")
+	if !get_length(stack):
+		throw_error("Ran out of cards, cannot replenish the market")
 	
 	
 	while True:
 		
-		#First, we need to see if the market has any holes. We cannot just take the getLength of getMarket, because currently that returns an array with holes in it
-		let numOfMarketCards = 0
-		for piece in getMarket():
+		#First, we need to see if the market has any holes. We cannot just take the get_length of get_market, because currently that returns an array with holes in it
+		let num_of_market_cards = 0
+		for piece in get_market():
 			if piece:
 				if piece["position"]:
 					if piece["position"]["inMarket"]:
-						numOfMarketCards = numOfMarketCards + 1
+						num_of_market_cards = num_of_market_cards + 1
 		
-		if numOfMarketCards == MARKET_SIZE:
+		if num_of_market_cards == MARKET_SIZE:
 			return 1
 		
 		
-		let topPieceOfDeck = stack[getLength(stack) - 1]
-		assignArray( topPieceOfDeck["position"], "inStack", 0)
-		assignArray( topPieceOfDeck["position"], "inMarket", 1)
-		assignArray( topPieceOfDeck["position"], "marketPosition", getEmptyMarketPosition())
+		let top_piece_of_deck = stack[get_length(stack) - 1]
+		assign_array( top_piece_of_deck["position"], "inStack", 0)
+		assign_array( top_piece_of_deck["position"], "inMarket", 1)
+		assign_array( top_piece_of_deck["position"], "marketPosition", get_empty_market_position())
 		
-	uiUpdateState()
+	ui_update_state()
 	
 
 
@@ -135,37 +135,37 @@ def replenishMarket():
 
 
 
-def getEmptyMarketPosition():
+def get_empty_market_position():
 	
 	let MARKET_SIZE = 8
-	let market = getMarket()
-	let isThingPresent = []
+	let market = get_market()
+	let is_thing_present = []
 	
 	
 	for i in range(MARKET_SIZE):
-		assignArray( isThingPresent, i, 0)
+		assign_array( is_thing_present, i, 0)
 	
 	
 	for piece in market:
 		if piece:
 			if piece["position"]:
 				if piece["position"]["inMarket"]:
-					assignArray( isThingPresent, piece["position"]["marketPosition"], 1)
+					assign_array( is_thing_present, piece["position"]["marketPosition"], 1)
 	
 	
-	for i in range(getLength(isThingPresent)):
-		if !isThingPresent[i]:
+	for i in range(get_length(is_thing_present)):
+		if !is_thing_present[i]:
 			return i
 	
-	throwError("Error tried to get an empty market spot, but the market is all full")
+	throw_error("Error tried to get an empty market spot, but the market is all full")
 	
 
 
-def getMarket():
+def get_market():
 	let result = []
 	for piece in state["pieces"]:
 		if piece["position"]["inMarket"]:
-			assignArray( result, piece["position"]["marketPosition"], piece)
+			assign_array( result, piece["position"]["marketPosition"], piece)
 	return result
 
 

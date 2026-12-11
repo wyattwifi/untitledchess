@@ -23,7 +23,7 @@ let BUILT_IN_API = [
 		}
 	},
 	{
-		name:"getLength", //NOTE: having it just be called "length" fails because when you call "localVariables["length"] = something", Javascript complains
+		name:"get_length", //NOTE: having it just be called "length" fails because when you call "localVariables["length"] = something", Javascript complains
 		effect: async function(a){
 			return a.length
 		}
@@ -45,19 +45,19 @@ let BUILT_IN_API = [
 		}
 	},
 	{
-		name:"createLoc",
+		name:"create_loc",
 		effect: async function(x,y){
 			return {x:x, y:y}
 		}
 	},
 	{
-		name:"throwError",
+		name:"throw_error",
 		effect: async function(message){
 			throw new Error(message)
 		}
 	},
 	{
-		name:"endGame",
+		name:"end_game",
 		effect: async function( message){
 			console.log(message)
 			let p = document.createElement("p")
@@ -66,20 +66,20 @@ let BUILT_IN_API = [
 		}
 	},
 	{
-		name:"assignArray",
+		name:"assign_array",
 		effect: async function( array, index, value){
 			array[index] = value
 		}
 	},
 	{
-		name:"uiUpdateState",
+		name:"ui_update_state",
 		effect: async function(){
 			if( currentRunningUniverse.amIASim){return}
 			uiUpdateState(currentRunningUniverse.state)
 		}
 	},
 	{
-		name:"uiHint",
+		name:"ui_hint",
 		effect: async function(message){
 			if( currentRunningUniverse.amIASim){
 				// if it is a sim, this is the starting loc or ending loc of the move. This is helpful for a computer UI
@@ -97,7 +97,7 @@ let BUILT_IN_API = [
 		}
 	},
 	{
-		name:"simulateAllChoicesInFunction",
+		name:"simulate_all_choices_in_function",
 		effect: async function( functionToCall, ...parameters){
 			
 			let results = []
@@ -134,7 +134,7 @@ let BUILT_IN_API = [
 		}
 	},
 	{
-		name:"getUserChoice",
+		name:"get_user_choice",
 		effect:async function( userID, title, explanationOfOptions){
 			
 			let numOfOptions = explanationOfOptions.length
@@ -517,7 +517,7 @@ class Universe{
 			console.log("Stack:", this.stack)
 			console.log("Bytecode:", this.bytecode)
 			console.log("Variable named:", name)
-			throw "Error, variable undefined"
+			return //throw "Error, variable undefined"
 		}
 		
 		return thisFrame.localVariables[name]

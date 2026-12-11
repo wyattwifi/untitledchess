@@ -5,53 +5,53 @@
 
 
 
-def getNumOfPiecesPlayerHas(playerID):
-	return getLength(getAllPiecesOnBoardOfCertainColorIDs(playerID))
+def get_num_of_pieces_player_has(player_id):
+	return get_length(get_all_pieces_on_board_of_certain_color_iDs(player_id))
 		
 
 
 
 
-def getAllLocs():
+def get_all_locs():
 	let result = []
 	for i in range(8):
 		for j in range(8):
 			let loc = []
-			assignArray( loc, "x", i)
-			assignArray( loc, "y", j)
-			assignArray( result, i + j * 8, loc)
+			assign_array( loc, "x", i)
+			assign_array( loc, "y", j)
+			assign_array( result, i + j * 8, loc)
 	return result
 
 
-def canPieceLandOnSpace( piece, loc):
+def can_piece_land_on_space( piece, loc):
 	
-	assertLocIsOnBoard(loc)
+	assert_loc_is_on_board(loc)
 	
 	#By default, it can only land on it if there are no pieces on it that it cannot capture
-	let piecesAtLoc = getPiecesAtLoc(loc)
+	let pieces_at_loc = get_pieces_at_loc(loc)
 	
-	for attackedPiece in piecesAtLoc:
-		if !canPieceCapturePiece( piece, attackedPiece):
+	for attacked_piece in pieces_at_loc:
+		if !can_piece_capture_piece( piece, attacked_piece):
 			return False
 	return True
 
 
-def canPieceLandOnSpaceWithoutCapturing( piece, loc):
+def can_piece_land_on_space_without_capturing( piece, loc):
 	
-	assertLocIsOnBoard(loc)
+	assert_loc_is_on_board(loc)
 	
 	#By default, it can only land on it if there are no pieces on it that it cannot capture
-	let piecesAtLoc = getPiecesAtLoc(loc)
+	let pieces_at_loc = get_pieces_at_loc(loc)
 	
-	if getLength( piecesAtLoc) > 0:
+	if get_length( pieces_at_loc) > 0:
 		return False
 	return True
 
 
-def canPieceCapturePiece( attackingPiece, defendingPiece):
+def can_piece_capture_piece( attacking_piece, defending_piece):
 	
 	#friends cannot attack each other
-	if attackingPiece["position"]["color"] == defendingPiece["position"]["color"]:
+	if attacking_piece["position"]["color"] == defending_piece["position"]["color"]:
 		return False
 	
 	return True
@@ -59,76 +59,76 @@ def canPieceCapturePiece( attackingPiece, defendingPiece):
 
 
 #This ignores capturing etc but does handle staying on the board
-def movePieceInDirection( theMovingPiece, direction):
+def move_piece_in_direction( the_moving_piece, direction):
 	
-	movePiece( theMovingPiece, getLocOneSpaceInDirection( getPieceLocation(theMovingPiece), direction))
+	move_piece( the_moving_piece, get_loc_one_space_in_direction( get_piece_location(the_moving_piece), direction))
 
 
-def movePiece( theMovingPiece, newLocation):
+def move_piece( the_moving_piece, new_location):
 	
 	#TODO do this better
 	
 	
-	# the old position still has the correct onBoard and color properties, so we need to not overwrite those
-	assignArray( theMovingPiece["position"], "x", newLocation["x"])
-	assignArray( theMovingPiece["position"], "y", newLocation["y"])
+	# the old position still has the correct on_board and color properties, so we need to not overwrite those
+	assign_array( the_moving_piece["position"], "x", new_location["x"])
+	assign_array( the_moving_piece["position"], "y", new_location["y"])
 	
 	
 	
 
 
-def captureAllPiecesAtLoc( loc):
+def capture_all_pieces_at_loc( loc):
 	
-	let piecesToCapture = getPiecesAtLoc( loc)
+	let pieces_to_capture = get_pieces_at_loc( loc)
 	
-	for piece in piecesToCapture:
-		capturePiece(piece)
+	for piece in pieces_to_capture:
+		capture_piece(piece)
 
 
-def capturePiece( piece):
-	assignArray( piece["position"], "onBoard", 0)
+def capture_piece( piece):
+	assign_array( piece["position"], "on_board", 0)
 
 
 
-def getAllAdjacentPieces( loc):
+def get_all_adjacent_pieces( loc):
 	let result = []
-	for adjLoc in getAllAdjacentLocs(loc):
-		for pieceID in getPiecesAtLoc( adjLoc):
-			assignArray( result, getLength(result), state["pieces"][pieceID])
+	for adj_loc in get_all_adjacent_locs(loc):
+		for piece_iD in get_pieces_at_loc( adj_loc):
+			assign_array( result, get_length(result), state["pieces"][piece_iD])
 	return result
 
 
-def moveWithoutCapturing( piece, direction):
+def move_without_capturing( piece, direction):
 	
-	let startingLoc = piece["position"] #this has some other information too, but for now it is good enough
+	let starting_loc = piece["position"] #this has some other information too, but for now it is good enough
 	
-	let newLoc = getLocOneSpaceInDirection( startingLoc, direction)
+	let new_loc = get_loc_one_space_in_direction( starting_loc, direction)
 	
-	if !canPieceLandOnSpaceWithoutCapturing( piece, newLoc):
-		throwError("Tried to move off of the board")
+	if !can_piece_land_on_space_without_capturing( piece, new_loc):
+		throw_error("Tried to move off of the board")
 	
-	movePiece( piece, newLoc)
+	move_piece( piece, new_loc)
 
 
 
-def putCardOnTopOfStack( piece):
-	let stackLength = getLength(getStack())
-	assignArray( piece["position"], "inMarket", 0)
-	assignArray( piece["position"], "onBoard", 0)
-	assignArray( piece["position"], "inStack", 1)
-	assignArray( piece["position"], "stackPosition", stackLength)
+def put_card_on_top_of_stack( piece):
+	let stack_length = get_length(get_stack())
+	assign_array( piece["position"], "inMarket", 0)
+	assign_array( piece["position"], "onBoard", 0)
+	assign_array( piece["position"], "inStack", 1)
+	assign_array( piece["position"], "stackPosition", stack_length)
 
 
 
-def getAllAdjacentLocs(loc):
-	let dirs = getAllDirections()
+def get_all_adjacent_locs(loc):
+	let dirs = get_all_directions()
 	let locs = []
 	let i = 0
 	for dir in dirs:
-		assignArray( locs, i, getLocOneSpaceInDirectionErrorless( loc, dir))
+		assign_array( locs, i, get_loc_one_space_in_direction_errorless( loc, dir))
 		i = i + 1
 	
-	locs = filterA( locs, "isLocOnBoard")
+	locs = filter_a( locs, "is_loc_on_board")
 	return locs
 
 
@@ -136,29 +136,29 @@ def getAllAdjacentLocs(loc):
 
 
 
-def getLocOneSpaceInDirection( startingLoc, direction):
-	let newLoc = "placeholder"
+def get_loc_one_space_in_direction( starting_loc, direction):
+	let new_loc = "placeholder"
 	if direction == 0:
-		newLoc = createLoc( startingLoc["x"] + 0, startingLoc["y"] + 1)
+		new_loc = create_loc( starting_loc["x"] + 0, starting_loc["y"] + 1)
 	if direction == 1:
-		newLoc = createLoc( startingLoc["x"] + 1, startingLoc["y"] + 0)
+		new_loc = create_loc( starting_loc["x"] + 1, starting_loc["y"] + 0)
 	if direction == 2:
-		newLoc = createLoc( startingLoc["x"] + 0, startingLoc["y"] - 1)
+		new_loc = create_loc( starting_loc["x"] + 0, starting_loc["y"] - 1)
 	if direction == 3:
-		newLoc = createLoc( startingLoc["x"] - 1, startingLoc["y"] + 0)
+		new_loc = create_loc( starting_loc["x"] - 1, starting_loc["y"] + 0)
 	if direction == 4:
-		newLoc = createLoc( startingLoc["x"] + 1, startingLoc["y"] + 1)
+		new_loc = create_loc( starting_loc["x"] + 1, starting_loc["y"] + 1)
 	if direction == 5:
-		newLoc = createLoc( startingLoc["x"] + 1, startingLoc["y"] - 1)
+		new_loc = create_loc( starting_loc["x"] + 1, starting_loc["y"] - 1)
 	if direction == 6:
-		newLoc = createLoc( startingLoc["x"] - 1, startingLoc["y"] - 1)
+		new_loc = create_loc( starting_loc["x"] - 1, starting_loc["y"] - 1)
 	if direction == 7:
-		newLoc = createLoc( startingLoc["x"] - 1, startingLoc["y"] + 1)
+		new_loc = create_loc( starting_loc["x"] - 1, starting_loc["y"] + 1)
 	
-	if !isLocOnBoard( newLoc):
-		throwError("Tried to move off of the board")
-	return newLoc
-	# throwError("not a valid direction")
+	if !is_loc_on_board( new_loc):
+		throw_error("Tried to move off of the board")
+	return new_loc
+	# throw_error("not a valid direction")
 
 
 
@@ -166,98 +166,98 @@ def getLocOneSpaceInDirection( startingLoc, direction):
 
 
 
-def getLocOneSpaceInDirectionErrorless( startingLoc, direction):
-	let newLoc = "placeholder"
+def get_loc_one_space_in_direction_errorless( starting_loc, direction):
+	let new_loc = "placeholder"
 	if direction == 0:
-		newLoc = createLoc( startingLoc["x"] + 0, startingLoc["y"] + 1)
+		new_loc = create_loc( starting_loc["x"] + 0, starting_loc["y"] + 1)
 	if direction == 1:
-		newLoc = createLoc( startingLoc["x"] + 1, startingLoc["y"] + 0)
+		new_loc = create_loc( starting_loc["x"] + 1, starting_loc["y"] + 0)
 	if direction == 2:
-		newLoc = createLoc( startingLoc["x"] + 0, startingLoc["y"] - 1)
+		new_loc = create_loc( starting_loc["x"] + 0, starting_loc["y"] - 1)
 	if direction == 3:
-		newLoc = createLoc( startingLoc["x"] - 1, startingLoc["y"] + 0)
+		new_loc = create_loc( starting_loc["x"] - 1, starting_loc["y"] + 0)
 	if direction == 4:
-		newLoc = createLoc( startingLoc["x"] + 1, startingLoc["y"] + 1)
+		new_loc = create_loc( starting_loc["x"] + 1, starting_loc["y"] + 1)
 	if direction == 5:
-		newLoc = createLoc( startingLoc["x"] + 1, startingLoc["y"] - 1)
+		new_loc = create_loc( starting_loc["x"] + 1, starting_loc["y"] - 1)
 	if direction == 6:
-		newLoc = createLoc( startingLoc["x"] - 1, startingLoc["y"] - 1)
+		new_loc = create_loc( starting_loc["x"] - 1, starting_loc["y"] - 1)
 	if direction == 7:
-		newLoc = createLoc( startingLoc["x"] - 1, startingLoc["y"] + 1)
+		new_loc = create_loc( starting_loc["x"] - 1, starting_loc["y"] + 1)
 	
-	return newLoc
+	return new_loc
 
 
-def getForwardDirection( piece):
+def get_forward_direction( piece):
 	#this returns the direction that is forward for a piece. This varies piece-to-piece because the different colors head in opposite directions
 
-def arePiecesOpposing( pieceA, pieceB):
-	if pieceA["position"]["color"] == pieceB["position"]["color"]:
+def are_pieces_opposing( piece_a, piece_b):
+	if piece_a["position"]["color"] == piece_b["position"]["color"]:
 		return False
 	
 	return True
 
 
-# WARNING for some unknown reason, using the name "filter" insetad of "filterA" makes it fail with an error
-#TODO make it be so that it is called like filterA( array, functionName) instead of filterA( array, functionNameString)
-def filterA( arrayIn, condition):
-	let newArray = []
+# WARNING for some unknown reason, using the name "filter" insetad of "filter_a" makes it fail with an error
+#TODO make it be so that it is called like filter_a( array, function_name) instead of filter_a( array, function_name_string)
+def filter_a( array_in, condition):
+	let new_array = []
 	let i = 0
-	for item in arrayIn:
+	for item in array_in:
 		if condition(item):
-			assignArray( newArray, i, item)
+			assign_array( new_array, i, item)
 			i = i + 1
-	return newArray
+	return new_array
 
 
 
 
-# WARNING for some unknown reason, using the name "filter" insetad of "filterA" makes it fail with an error
-def mapA( arrayIn, theFunction):
-	let newArray = []
+# WARNING for some unknown reason, using the name "filter" insetad of "filter_a" makes it fail with an error
+def map_a( array_in, the_function):
+	let new_array = []
 	let i = 0
-	for item in arrayIn:
-		assignArray( newArray, i, theFunction(item))
+	for item in array_in:
+		assign_array( new_array, i, the_function(item))
 		i = i + 1
-	return newArray
+	return new_array
 
-def isNotErr(thingToCheck):
-	return !(thingToCheck == "err")
-
-
-def assertLocIsOnBoard(loc):
-	if !isLocOnBoard(loc):
-		throwError("Tried to move off of the board")
+def is_not_err(thing_to_check):
+	return !(thing_to_check == "err")
 
 
-def getAllPiecesOnBoard():
+def assert_loc_is_on_board(loc):
+	if !is_loc_on_board(loc):
+		throw_error("Tried to move off of the board")
+
+
+def get_all_pieces_on_board():
 	let result = []
 	for piece in state["pieces"]:
 		if piece["position"]["onBoard"]:
-			assignArray( result, getLength(result), piece)
+			assign_array( result, get_length(result), piece)
 	return result
 
 
-def getAllPiecesOnBoardOfCertainColor( userID):
+def get_all_pieces_on_board_of_certain_color( player_id):
 	let result = []
 	for piece in state["pieces"]:
 		if piece["position"]["onBoard"]:
-			if  piece["position"]["color"] == userID:
-				assignArray( result, getLength(result), piece)
+			if  piece["position"]["color"] == player_id:
+				assign_array( result, get_length(result), piece)
 	return result
 
 
-def getPieceColor( piece):
+def get_piece_color( piece):
 	return piece["position"]["color"]
 
 
-def getAllDirections():
+def get_all_directions():
 	return range(8)
 
-def getAllOrthogonalDirections():
+def get_all_orthogonal_directions():
 	return range(4)
 
-def isLocOnBoard( loc):
+def is_loc_on_board( loc):
 	
 	if loc["x"] < 0:
 		return 0
@@ -269,48 +269,50 @@ def isLocOnBoard( loc):
 		return 0
 	return 1
 
-def getUserChoiceOfArray( userID, array, explanations, title):
-	return array[getUserChoice( userID, title, explanations)]
+def get_user_choice_of_array( player_id, array, explanations, title):
+	return array[get_user_choice( player_id, title, explanations)]
 
 
 
-def getDirectionsPerpendicularToDirection( directionIn):
-	if directionIn == 0 | directionIn == 2:
+def get_directions_perpendicular_to_direction( direction_in):
+	if direction_in == 0 | direction_in == 2:
 		return [ 1, 3]
-	if directionIn == 1 | directionIn == 3:
+	if direction_in == 1 | direction_in == 3:
 		return [ 0, 2]
 
 
 
-def getPieceLocation( piece):
+def get_piece_location( piece):
 	return piece["position"]
 
 
 #WARNING this returns piece IDs, not pieces
-def getPiecesAtLoc( loc):
+def get_pieces_at_loc( loc):
 	let result = []
 	for piece in state["pieces"]:
 		if piece["position"]["onBoard"]:
 			if piece["position"]["x"] == loc["x"] & piece["position"]["y"] == loc["y"]:
-				assignArray( result, getLength(result), piece)
+				assign_array( result, get_length(result), piece)
 	return result
 
 
 
 
-def getMoneyPlayerHas( playerID):
+def get_money_player_has( player_id):
 	let result = 0
 	for coin in state["coinLocations"]:
-		if coin == playerID:
+		if coin == player_id:
 			result = result + 1
 	return result
 
 
-def givePlayerMoney( playerID, amount):
+def give_player_money( player_id, amount):
+	print(player_id)
+	print(amount)
 	for i in range(amount):
-		assignArray( state["coinLocations"], getLength(state["coinLocations"]), playerID)
+		assign_array( state["coinLocations"], get_length(state["coinLocations"]), player_id)
 
-def havePlayerPay( playerID, amount):
+def have_player_pay( player_id, amount):
 	
 	
 	let result = 0
@@ -318,15 +320,15 @@ def havePlayerPay( playerID, amount):
 	for coin in state["coinLocations"]:
 		
 		if amount > 0:
-			if coin == playerID:
+			if coin == player_id:
 				amount = amount - 1
-				assignArray( state["coinLocations"], i, "bank") #TODO remove it from the array
+				assign_array( state["coinLocations"], i, "bank") #TODO remove it from the array
 		i = i + 1
 	
 	
 	if amount > 0:
-		throwError("Tried to move off of the board")
+		throw_error("Tried to move off of the board")
 
 
-def isLocOccupied( loc):
-	return getLength(getPiecesAtLoc( loc)) == 0
+def is_loc_occupied( loc):
+	return get_length(get_pieces_at_loc( loc)) == 0

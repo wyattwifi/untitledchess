@@ -33,89 +33,87 @@ def main():
 	let WHITE_KING_ID = 0
 	let BLACK_KING_ID = 1
 	
-	givePlayerMoney( WHITE_ID, 15)
-	givePlayerMoney( BLACK_ID, 15)
+	give_player_money( WHITE_ID, 15)
+	give_player_money( BLACK_ID, 15)
 	
 	
 	
-	uiUpdateState()
+	ui_update_state()
 	
 	while True:
 		
 		
 		if !state["pieces"][WHITE_KING_ID]["position"]["onBoard"]:
-			endGame("Black won")
+			end_game("Black won")
 			return "Black won"
 		
-		let choices = simulateAllChoicesInFunction("doPlayerTurn", WHITE_ID)
+		let choices = simulate_all_choices_in_function("do_player_turn", WHITE_ID)
 		
-		let viableChoices = filterA( choices, "isNotErr")
-		if getLength(viableChoices) == 0:
-			endGame("Stalemate")
+		let viable_choices = filter_a( choices, "is_not_err")
+		if get_length(viable_choices) == 0:
+			end_game("Stalemate")
 			return "Stalemate"
 		
 		
-		let choice = getUserChoice( WHITE_ID, "Pick an action", viableChoices)
-		state = viableChoices[choice]
+		let choice = get_user_choice( WHITE_ID, "Pick an action", viable_choices)
+		state = viable_choices[choice]
 		
-		uiUpdateState()
+		ui_update_state()
 		
 		# Now do the buying part
-		givePlayerMoney( WHITE_ID, 1)
-		buyPhase(WHITE_ID)
+		give_player_money( WHITE_ID, 1)
+		buy_phase(WHITE_ID)
 		
-		uiUpdateState()
+		ui_update_state()
 		
 		
 		if !state["pieces"][BLACK_KING_ID]["position"]["onBoard"]:
-			endGame("White won")
+			end_game("White won")
 			return "White won"
 		
-		let choices2 = simulateAllChoicesInFunction("doPlayerTurn", BLACK_ID)
+		let choices2 = simulate_all_choices_in_function("do_player_turn", BLACK_ID)
 		
-		let viableChoices2 = filterA( choices2, "isNotErr")
-		if getLength(viableChoices2) == 0:
-			endGame("Stalemate")
+		let viable_choices2 = filter_a( choices2, "is_not_err")
+		if get_length(viable_choices2) == 0:
+			end_game("Stalemate")
 			return "Stalemate"
 		
 		
-		let choice2 = getUserChoice( BLACK_ID, "Pick an action", viableChoices2)
-		state = viableChoices2[choice2]
+		let choice2 = get_user_choice( BLACK_ID, "Pick an action", viable_choices2)
+		state = viable_choices2[choice2]
 		
 		
-		uiUpdateState()
+		ui_update_state()
 		
 		# Now do the buying part
-		givePlayerMoney( BLACK_ID, 1)
-		buyPhase(BLACK_ID)
+		give_player_money( BLACK_ID, 1)
+		buy_phase(BLACK_ID)
 		
-		uiUpdateState()
+		ui_update_state()
 	
 
 
 
 
 #TODO hinting to the UI where each move starts and ends could be done better
-def doPlayerTurn(playerID):
+def do_player_turn(player_id):
 	
-	let pieceToMove = getUserChoiceOfArray( playerID, getAllPiecesOnBoardOfCertainColor(playerID), range(getLength(getAllPiecesOnBoardOfCertainColor(playerID))), "Pick a piece to move" )
-	
-	# print(pieceToMove)
-	
-	# UI hint stuff
-	let loc = getPieceLocation( pieceToMove)
-	assignArray(state, "startLoc", createLoc(loc["x"],loc["y"])) #While not strictly required, this is really helpful for the UI
-	
-	pieceToMove["actionFunction"]( playerID, pieceToMove)
-	
-	# print(state)
+	let piece_to_move = get_user_choice_of_array( player_id, get_all_pieces_on_board_of_certain_color(player_id), range(get_length(get_all_pieces_on_board_of_certain_color(player_id))), "Pick a piece to move" )
 	
 	
 	# UI hint stuff
-	loc = getPieceLocation( pieceToMove)
-	assignArray(state, "endLoc", createLoc(loc["x"],loc["y"])) #While not strictly required, this is really helpful for the UI
+	let loc = get_piece_location( piece_to_move)
+	assign_array(state, "startLoc", create_loc(loc["x"],loc["y"])) #While not strictly required, this is really helpful for the UI
 	
-	# uiUpdateState(1) #This would do nothing since this is in a sim
+	piece_to_move["actionFunction"]( player_id, piece_to_move)
+	
+	
+	
+	# UI hint stuff
+	loc = get_piece_location( piece_to_move)
+	assign_array(state, "endLoc", create_loc(loc["x"],loc["y"])) #While not strictly required, this is really helpful for the UI
+	
+	# ui_update_state(1) #This would do nothing since this is in a sim
 
 
 

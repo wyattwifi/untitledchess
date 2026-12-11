@@ -129,7 +129,6 @@ def getAllAdjacentLocs(loc):
 		i = i + 1
 	
 	locs = filterA( locs, "isLocOnBoard")
-	# print(locs)
 	return locs
 
 

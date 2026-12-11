@@ -113,7 +113,6 @@ def doPlayerTurn(playerID):
 	
 	# UI hint stuff
 	loc = getPieceLocation( pieceToMove)
-	print(loc)
 	assignArray(state, "endLoc", createLoc(loc["x"],loc["y"])) #While not strictly required, this is really helpful for the UI
 	
 	# uiUpdateState(1) #This would do nothing since this is in a sim

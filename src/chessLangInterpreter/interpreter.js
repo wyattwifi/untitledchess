@@ -144,8 +144,9 @@ let BUILT_IN_API = [
 				let copies = []
 				for( let i = 0; i < numOfOptions - 1; i++){
 					// let newThread = structuredClone(currentRunningUniverse)
-					let newThread = new Universe( currentRunningUniverse.bytecode, structuredClone(currentRunningUniverse.state))
-					newThread.stack = structuredClone(currentRunningUniverse.stack)
+					let copiedStuff = structuredClone({state:currentRunningUniverse.state, stack:currentRunningUniverse.stack}) // The state and the stack (through local variables) often both refer to the same objects (such as a piece object that is part of the state but also stored in a variable). Because of that, they need to be structuredClone-ed at the same time so that the state and variable refer to the same object still, not seperate copies of the same data
+					let newThread = new Universe( currentRunningUniverse.bytecode, copiedStuff.state)
+					newThread.stack = copiedStuff.stack
 					currentSimThreads.push(newThread)
 					
 					
